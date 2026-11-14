@@ -349,6 +349,11 @@ describe Redis::Client do
     end
   end
 
+  test "can append to a string key" do
+    redis.set key, "foo"
+    redis.append(key, "d").should eq 4
+  end
+
   test "can get the list of keys" do
     redis.set key, "yep"
     redis.keys.includes?(key).should eq true

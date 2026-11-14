@@ -612,6 +612,10 @@ module Redis
       run command
     end
 
+    def append(key : String, value : String)
+      run({"append", key, value})
+    end
+
     # Send a `PING` command to the server, returning `message` if it is provided
     # or `"PONG"` otherwise.
     def ping(message : String? = nil)
