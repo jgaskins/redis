@@ -922,6 +922,35 @@ describe Redis::Client do
         end
       end
     end
+
+    it "can subscribe again after Redis disconnects a subscriber" do
+      uri = URI.parse(ENV.fetch("REDIS_URL", "redis:///"))
+      uri.query_params = URI::Params{"initial_pool_size" => "1", "max_pool_size" => "1"}
+      client = Redis::Client.new(uri)
+
+      begin
+        # First subscription: send a "QUIT", simulating a disconnect during a Redis server restart, for example.
+        # Redis replies OK to QUIT and closes the socket without an unsubscribe notification.
+        client.subscribe "foo" do |subscription, conn|
+          subscription.on_subscribe { conn.run({"quit"}) }
+        end
+
+        # Attempt a second subscribe on the same connection pool.
+        subscribed = false
+        client.subscribe "foo" do |subscription, conn|
+          subscription.on_subscribe do
+            subscribed = true
+            conn.unsubscribe
+          end
+        end
+
+        # The second attempt should have reached the on_subscribe block.
+        # (If the second subscribe failed due to checking out an already-bad connection from the pool, the on_subscribe callback would never fire.)
+        subscribed.should be_true
+      ensure
+        client.close
+      end
+    end
   end
 
   it "gets info about the Redis server" do

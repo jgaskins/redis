@@ -529,7 +529,12 @@ module Redis
     def call
       loop do
         notification = @connection.read?
-        break if notification.nil?
+        if notification.nil?
+          # If Parser#read? hits EOF or an IO::Error, explicitly close the connection,
+          # so the pool won't hand a dead connection to the next subscriber.
+          @connection.close
+          break
+        end
 
         notification = notification.as(Array)
         action, channel, argument = notification
