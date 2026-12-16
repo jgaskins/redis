@@ -30,6 +30,13 @@ module Redis
       @futures.map_with_index do |future, index|
         future.resolve(@connection.parser.read)
       rescue ex
+        if ex.is_a?(IO::Error)
+          # Pipelines bypass Connection#run's automatic reconnect logic, so another
+          # pipeline could get this dead connection from the pool and fail again.
+          # Close it here because Client#checkout won't see the ResolutionError-wrapped IO::Error.
+          @connection.close
+        end
+
         raise ResolutionError.new("Failed reading pipeline item #{index}: #{ex.message.inspect}", cause: ex)
       end
     end
