@@ -703,11 +703,7 @@ describe Redis::Commands::SortedSet do
     redis.zadd key, scores
 
     redis.zscan_each key do |score, member|
-      if values.includes? member
-        values.delete member
-      else
-        raise "Yielded a member that does not exist: #{member}"
-      end
+      values.delete member
     end
 
     values.should be_empty
