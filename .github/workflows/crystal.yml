@@ -27,6 +27,8 @@ jobs:
         - "8.4"
         - "8.6"
         - "8.8"
+        - "8.10"
+        - "8.12"
     container:
       image: crystallang/crystal:${{ matrix.crystal }}
 
