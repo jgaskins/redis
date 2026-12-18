@@ -91,12 +91,13 @@ if runner.has_module? "bf"
     test "returns info about the CMS" do
       redis.cms.initbyprob key, error: 0.01, probability: 0.01
 
-      Redis.to_hash(redis.cms.info(key)).should eq({
-        "width" => 200,
-        "depth" => 7,
-        "count" => 0,
-        "cell_size" => 4,
-      })
+      info = Redis.to_hash(redis.cms.info(key))
+      info["width"].should eq 200
+      info["depth"].should eq 7
+      info["count"].should eq 0
+      if runner.server_version >= Version["8.12.0"]
+        info["cell_size"].should eq 4
+      end
     end
   end
 end
