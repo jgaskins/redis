@@ -32,6 +32,36 @@ if runner.has_module? "bf"
       redis.cms.query(key, "one", "two").should eq [1, 2]
     end
 
+    test "increments multiple items via a NamedTuple" do
+      redis.cms.initbyprob key, error: 0.01, probability: 0.01
+
+      redis.cms.incrby key, {
+        one: 1,
+        two: 2,
+      }
+
+      redis.cms.query(key, "one", "two").should eq [1, 2]
+    end
+
+    test "increments multiple items via a Hash" do
+      redis.cms.initbyprob key, error: 0.01, probability: 0.01
+
+      redis.cms.incrby key, {
+        "one" => 1,
+        "two" => 2,
+      }
+
+      redis.cms.query(key, "one", "two").should eq [1, 2]
+    end
+
+    test "increments multiple items via an array" do
+      redis.cms.initbyprob key, error: 0.01, probability: 0.01
+
+      redis.cms.incrby key, ["one", 1, "two", 2]
+
+      redis.cms.query(key, "one", "two").should eq [1, 2]
+    end
+
     it "merges two CMSes into a third" do
       a = UUID.v7.to_s
       b = UUID.v7.to_s
@@ -65,6 +95,7 @@ if runner.has_module? "bf"
         "width" => 200,
         "depth" => 7,
         "count" => 0,
+        "cell_size" => 4,
       })
     end
   end

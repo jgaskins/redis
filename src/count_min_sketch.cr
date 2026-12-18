@@ -24,6 +24,26 @@ module Redis
       redis.run({"cms.incrby", key, item, increment.to_s})
     end
 
+    def incrby(key : String, items : NamedTuple | ::Hash(String, String | Int))
+      command = Array(String).new(2 + items.size * 2)
+      command << "cms.incrby" << key
+      items.each do |key, value|
+        command << key.to_s << value.to_s
+      end
+
+      redis.run command
+    end
+
+    def incrby(key : String, items : Enumerable(String | Int32 | Int64))
+      command = Array(String).new(2 + items.size * 2)
+      command << "cms.incrby" << key
+      items.each_slice(2) do |(item, increment)|
+        command << item.to_s << increment.to_s
+      end
+
+      redis.run command
+    end
+
     def query(key : String, *items : String)
       redis.run({"cms.query", key} + items)
     end
