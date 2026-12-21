@@ -34,6 +34,7 @@ module Redis
       connect_timeout = uri.query_params.fetch("connect_timeout", "5").to_f
       socket = TCPSocket.new(host, port, connect_timeout: (connect_timeout > 0 ? connect_timeout.seconds : nil))
       socket.sync = false
+      socket.tcp_nodelay = true
 
       # TCP keepalive settings
       # allow disabling keepalive
