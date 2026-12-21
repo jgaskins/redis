@@ -263,7 +263,7 @@ module Redis
         command.concat limit.map(&.to_s).to_a
       end
 
-      if params
+      if params && !params.empty?
         command << "params" << (params.size * 2).to_s
         case params
         in NamedTuple, Hash
