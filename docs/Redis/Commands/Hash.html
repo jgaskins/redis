@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Crystal Docs 1.18.2">
-<meta name="crystal_docs.project_version" content="0.16.0">
+<meta name="crystal_docs.project_version" content="0.17.0">
 <meta name="crystal_docs.project_name" content="redis">
 
 
@@ -14,7 +14,7 @@
 <script type="text/javascript" src="../../js/doc.js"></script>
 
   <meta name="repository-name" content="redis">
-  <title>Redis::Commands::Hash - redis 0.16.0</title>
+  <title>Redis::Commands::Hash - redis 0.17.0</title>
   <script type="text/javascript">
     CrystalDocs.base_path = "../../";
   </script>
@@ -45,7 +45,7 @@
       </h1>
 
       <span class="project-version">
-        0.16.0
+        0.17.0
       </span>
     </div>
   </div>
@@ -181,6 +181,16 @@
       <a href="../../Redis/Commands/SortedSet.html">SortedSet</a>
       
         <ul>
+  
+  <li class=" " data-id="redis/Redis/Commands/SortedSet/ZINTERAggregate" data-name="redis::commands::sortedset::zinteraggregate">
+      <a href="../../Redis/Commands/SortedSet/ZINTERAggregate.html">ZINTERAggregate</a>
+      
+    </li>
+  
+  <li class=" " data-id="redis/Redis/Commands/SortedSet/ZMPOPSide" data-name="redis::commands::sortedset::zmpopside">
+      <a href="../../Redis/Commands/SortedSet/ZMPOPSide.html">ZMPOPSide</a>
+      
+    </li>
   
   <li class=" " data-id="redis/Redis/Commands/SortedSet/ZRangeOrder" data-name="redis::commands::sortedset::zrangeorder">
       <a href="../../Redis/Commands/SortedSet/ZRangeOrder.html">ZRangeOrder</a>
@@ -479,6 +489,26 @@
   
 </ul>
 
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class="parent " data-id="redis/Redis/SentinelClient" data-name="redis::sentinelclient">
+      <a href="../../Redis/SentinelClient.html">SentinelClient</a>
+      
+        <ul>
+  
+  <li class=" " data-id="redis/Redis/SentinelClient/MasterChange" data-name="redis::sentinelclient::masterchange">
+      <a href="../../Redis/SentinelClient/MasterChange.html">MasterChange</a>
+      
+    </li>
+  
+  <li class=" " data-id="redis/Redis/SentinelClient/SentinelInfo" data-name="redis::sentinelclient::sentinelinfo">
+      <a href="../../Redis/SentinelClient/SentinelInfo.html">SentinelInfo</a>
       
     </li>
   
@@ -865,7 +895,7 @@
   </h2>
   
     
-      <a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/hash.cr#L1" target="_blank">
+      <a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L1" target="_blank">
         commands/hash.cr
       </a>
     
@@ -908,6 +938,27 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#hexists%28key%3AString%2Cfield%3AString%29-instance-method" class="signature"><strong>#hexists</strong>(key : String, field : String)</a>
+        
+          <div class="summary"><p>Returns <code>1</code> if <code>field</code> exists in <code>key</code>, otherwise returns <code>0</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hexpire%28key%3AString%2Cttl%3ATime%3A%3ASpan%7CString%7CInt%2C%2A%2Cnx%3ABool%3Dfalse%2Cxx%3ABool%3Dfalse%2Cgt%3ABool%3Dfalse%2Clt%3ABool%3Dfalse%2Cfields%3AEnumerable%28String%29%29-instance-method" class="signature"><strong>#hexpire</strong>(key : String, ttl : Time::Span | String | Int, *, nx : Bool = <span class="n">false</span>, xx : Bool = <span class="n">false</span>, gt : Bool = <span class="n">false</span>, lt : Bool = <span class="n">false</span>, fields : Enumerable(String))</a>
+        
+          <div class="summary"><p>Expire <code>fields</code> in the hash stored in <code>key</code> after <code>ttl</code>, with 1-second precision.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hexpireat%28key%3AString%2Cexpiration%3ATime%7CString%7CInt%2C%2A%2Cnx%3ABool%3Dfalse%2Cxx%3ABool%3Dfalse%2Cgt%3ABool%3Dfalse%2Clt%3ABool%3Dfalse%2Cfields%3AEnumerable%28String%29%29-instance-method" class="signature"><strong>#hexpireat</strong>(key : String, expiration : Time | String | Int, *, nx : Bool = <span class="n">false</span>, xx : Bool = <span class="n">false</span>, gt : Bool = <span class="n">false</span>, lt : Bool = <span class="n">false</span>, fields : Enumerable(String))</a>
+        
+          <div class="summary"><p>Expire <code>fields</code> in the hash stored in <code>key</code> at the given <code>expiration</code> time, with 1-second precision.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#hget%28key%3AString%2Cfield%3AString%29-instance-method" class="signature"><strong>#hget</strong>(key : String, field : String)</a>
         
           <div class="summary"><p>Return the value of <code>field</code> for <code>key</code>, if both exist.</p></div>
@@ -922,9 +973,37 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#hgetdel%28key%3AString%2Cfields%3AEnumerable%28String%29%29-instance-method" class="signature"><strong>#hgetdel</strong>(key : String, fields : Enumerable(String))</a>
+        
+          <div class="summary"><p>Return and delete <code>fields</code> in the hash stored in <code>key</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hgetdel%28key%3AString%2C%2Afields%3AString%29-instance-method" class="signature"><strong>#hgetdel</strong>(key : String, *fields : String)</a>
+        
+          <div class="summary"><p>Return and delete <code>fields</code> in the hash stored in <code>key</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#hincrby%28key%3AString%2Cfield%3AString%2Cincrement%3AInt%7CString%29-instance-method" class="signature"><strong>#hincrby</strong>(key : String, field : String, increment : Int | String)</a>
         
           <div class="summary"><p>Increment the numeric value for <code>field</code> in the hash stored in <code>key</code> by <code>increment</code>, returning the new value.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hkeys%28key%3AString%29-instance-method" class="signature"><strong>#hkeys</strong>(key : String)</a>
+        
+          <div class="summary"><p>Return the field names of the hash stored in <code>key</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hlen%28key%3AString%29-instance-method" class="signature"><strong>#hlen</strong>(key : String)</a>
+        
+          <div class="summary"><p>Return the number of fields in the hash stored in <code>key</code>.</p></div>
         
       </li>
     
@@ -945,7 +1024,43 @@
       <li class="entry-summary">
         <a href="#hmset%28key%3AString%2Cdata%3A%3A%3AHash%28String%2CString%29%29-instance-method" class="signature"><strong>#hmset</strong>(key : String, data : ::Hash(String, String))</a>
         
-          <div class="summary"><p><span class="flag red">DEPRECATED</span>  The Redis HMSET command is deprecated. Use HSET instead. This method will be removed in v1.0.0 of this shard. See https://redis.io/commands/hmset/</p></div>
+          <div class="summary"><p>Set the values for the fields in <code>data</code> in the hash stored in <code>key</code>, returning <code>&quot;OK&quot;</code>.</p>
+<p><span class="flag red">DEPRECATED</span>  The Redis HMSET command is deprecated. Use HSET instead. This method will be removed in v1.0.0 of this shard. See https://redis.io/commands/hmset/</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hpersist%28key%3AString%2Cfields%3AEnumerable%28String%29%29-instance-method" class="signature"><strong>#hpersist</strong>(key : String, fields : Enumerable(String))</a>
+        
+          <div class="summary"><p>Remove the expiration from <code>fields</code> in the hash stored in <code>key</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hpersist%28key%3AString%2C%2Afields%3AString%29-instance-method" class="signature"><strong>#hpersist</strong>(key : String, *fields : String)</a>
+        
+          <div class="summary"><p>Remove the expiration from <code>fields</code> in the hash stored in <code>key</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hpexpire%28key%3AString%2Cttl%3ATime%3A%3ASpan%7CString%7CInt%2C%2A%2Cnx%3ABool%3Dfalse%2Cxx%3ABool%3Dfalse%2Cgt%3ABool%3Dfalse%2Clt%3ABool%3Dfalse%2Cfields%3AEnumerable%28String%29%29-instance-method" class="signature"><strong>#hpexpire</strong>(key : String, ttl : Time::Span | String | Int, *, nx : Bool = <span class="n">false</span>, xx : Bool = <span class="n">false</span>, gt : Bool = <span class="n">false</span>, lt : Bool = <span class="n">false</span>, fields : Enumerable(String))</a>
+        
+          <div class="summary"><p>Expire <code>fields</code> in the hash stored in <code>key</code> after <code>ttl</code>, with 1ms precision.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hpexpireat%28key%3AString%2Cexpiration%3ATime%7CString%7CInt%2C%2A%2Cnx%3ABool%3Dfalse%2Cxx%3ABool%3Dfalse%2Cgt%3ABool%3Dfalse%2Clt%3ABool%3Dfalse%2Cfields%3AEnumerable%28String%29%29-instance-method" class="signature"><strong>#hpexpireat</strong>(key : String, expiration : Time | String | Int, *, nx : Bool = <span class="n">false</span>, xx : Bool = <span class="n">false</span>, gt : Bool = <span class="n">false</span>, lt : Bool = <span class="n">false</span>, fields : Enumerable(String))</a>
+        
+          <div class="summary"><p>Expire <code>fields</code> in the hash stored in <code>key</code> at the given <code>expiration</code> time, with 1ms precision.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hpttl%28key%3AString%2C%2Afields%3AString%29-instance-method" class="signature"><strong>#hpttl</strong>(key : String, *fields : String)</a>
+        
+          <div class="summary"><p>Return an <code>Array</code> containing the time to live in milliseconds of each of the <code>fields</code> in the hash stored in <code>key</code>, in the same order.</p></div>
         
       </li>
     
@@ -985,9 +1100,37 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#hsetex%28key%3AString%2Cfields%3A%3A%3AHash%28String%2CString%29%7CNamedTuple%2C%2A%2Cfnx%3ABool%3Dfalse%2Cfxx%3ABool%3Dfalse%2Cex%3ATime%3A%3ASpan%7CString%7CInt%7CNil%3Dnil%2Cpx%3ATime%3A%3ASpan%7CString%7CInt%7CNil%3Dnil%2Cexat%3ATime%7CString%7CInt%7CNil%3Dnil%2Cpxat%3ATime%7CString%7CInt%7CNil%3Dnil%2Ckeepttl%3ABool%3Dfalse%29-instance-method" class="signature"><strong>#hsetex</strong>(key : String, fields : ::Hash(String, String) | NamedTuple, *, fnx : Bool = <span class="n">false</span>, fxx : Bool = <span class="n">false</span>, ex : Time::Span | String | Int | Nil = <span class="n">nil</span>, px : Time::Span | String | Int | Nil = <span class="n">nil</span>, exat : Time | String | Int | Nil = <span class="n">nil</span>, pxat : Time | String | Int | Nil = <span class="n">nil</span>, keepttl : Bool = <span class="n">false</span>)</a>
+        
+          <div class="summary"><p>Set the values for <code>fields</code> in the hash stored in <code>key</code>, optionally setting or preserving their expiration.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#hsetnx%28key%3AString%2Cfield%3AString%2Cvalue%3AString%29-instance-method" class="signature"><strong>#hsetnx</strong>(key : String, field : String, value : String)</a>
         
           <div class="summary"><p>Set <code>field</code> in the hash stored in <code>key</code> to <code>value</code> if and only if it does not exist.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hstrlen%28key%3AString%2Cfield%3AString%29-instance-method" class="signature"><strong>#hstrlen</strong>(key : String, field : String)</a>
+        
+          <div class="summary"><p>Return the length of the value of <code>field</code> in the hash stored in <code>key</code>, or <code>0</code> if either the field or the key does not exist.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#httl%28key%3AString%2C%2Afields%3AString%29-instance-method" class="signature"><strong>#httl</strong>(key : String, *fields : String)</a>
+        
+          <div class="summary"><p>Return an <code>Array</code> containing the time to live in seconds of each of the <code>fields</code> in the hash stored in <code>key</code>, in the same order.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hvals%28key%3AString%29-instance-method" class="signature"><strong>#hvals</strong>(key : String)</a>
+        
+          <div class="summary"><p>Return the field values of the hash stored in <code>key</code>.</p></div>
         
       </li>
     
@@ -1035,7 +1178,7 @@ redis.hdel <span class="s">&quot;my-hash&quot;</span>, fields
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/hash.cr#L23" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L23" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1061,7 +1204,103 @@ deleted fields.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/hash.cr#L11" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L11" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hexists(key:String,field:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>hexists</strong>(key : String, field : String)
+
+        <a class="method-permalink" href="#hexists%28key%3AString%2Cfield%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns <code>1</code> if <code>field</code> exists in <code>key</code>, otherwise returns <code>0</code>.</p>
+<pre><code class="language-crystal">redis.hset <span class="s">&quot;foo&quot;</span>, yep: <span class="s">&quot;1&quot;</span>
+redis.hexists(<span class="s">&quot;foo&quot;</span>, <span class="s">&quot;yep&quot;</span>) <span class="c"># =&gt; 1</span>
+redis.hexists(<span class="s">&quot;foo&quot;</span>, <span class="s">&quot;nop&quot;</span>) <span class="c"># =&gt; 0</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L273" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hexpire(key:String,ttl:Time::Span|String|Int,*,nx:Bool=false,xx:Bool=false,gt:Bool=false,lt:Bool=false,fields:Enumerable(String))-instance-method">
+      <div class="signature">
+        
+        def <strong>hexpire</strong>(key : String, ttl : Time::Span | String | Int, *, nx : Bool = <span class="n">false</span>, xx : Bool = <span class="n">false</span>, gt : Bool = <span class="n">false</span>, lt : Bool = <span class="n">false</span>, fields : Enumerable(String))
+
+        <a class="method-permalink" href="#hexpire%28key%3AString%2Cttl%3ATime%3A%3ASpan%7CString%7CInt%2C%2A%2Cnx%3ABool%3Dfalse%2Cxx%3ABool%3Dfalse%2Cgt%3ABool%3Dfalse%2Clt%3ABool%3Dfalse%2Cfields%3AEnumerable%28String%29%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Expire <code>fields</code> in the hash stored in <code>key</code> after <code>ttl</code>, with 1-second
+precision. Returns an <code>Array</code> containing one result for each of the <code>fields</code>,
+in the same order:</p>
+<ul>
+<li><code>1</code>: the expiration was set</li>
+<li><code>0</code>: the expiration was not set because the <code>nx</code>, <code>xx</code>, <code>gt</code>, or <code>lt</code>
+condition was not met</li>
+<li><code>2</code>: the field was deleted because <code>ttl</code> was <code>0</code></li>
+<li><code>-2</code>: the field or the key does not exist</li>
+</ul>
+<p>You can restrict which fields receive the new expiration:</p>
+<ul>
+<li><code>nx</code>: only fields that have no expiration</li>
+<li><code>xx</code>: only fields that already have an expiration</li>
+<li><code>gt</code>: only fields whose new expiration is later than their current one</li>
+<li><code>lt</code>: only fields whose new expiration is earlier than their current one</li>
+</ul>
+<p><span class="flag purple">NOTE</span>  A <code>Time::Span</code> is truncated to whole seconds, so a <code>ttl</code> shorter than 1
+second deletes the fields immediately. Use <code><a href="../../Redis/Commands/Hash.html#hpexpire%28key%3AString%2Cttl%3ATime%3A%3ASpan%7CString%7CInt%2C%2A%2Cnx%3ABool%3Dfalse%2Cxx%3ABool%3Dfalse%2Cgt%3ABool%3Dfalse%2Clt%3ABool%3Dfalse%2Cfields%3AEnumerable%28String%29%29-instance-method">#hpexpire</a></code> for subsecond TTLs.</p>
+<pre><code class="language-crystal">redis.hset <span class="s">&quot;session:1234&quot;</span>, token: <span class="s">&quot;abc123&quot;</span>, csrf: <span class="s">&quot;def456&quot;</span>
+redis.hexpire <span class="s">&quot;session:1234&quot;</span>, <span class="n">1</span>.hour, fields: <span class="s">%w[token nonexistent]</span>
+<span class="c"># =&gt; [1, -2]</span>
+redis.hexpire <span class="s">&quot;session:1234&quot;</span>, <span class="n">1</span>.hour, nx: <span class="n">true</span>, fields: <span class="s">%w[token csrf]</span>
+<span class="c"># =&gt; [0, 1]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L354" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hexpireat(key:String,expiration:Time|String|Int,*,nx:Bool=false,xx:Bool=false,gt:Bool=false,lt:Bool=false,fields:Enumerable(String))-instance-method">
+      <div class="signature">
+        
+        def <strong>hexpireat</strong>(key : String, expiration : Time | String | Int, *, nx : Bool = <span class="n">false</span>, xx : Bool = <span class="n">false</span>, gt : Bool = <span class="n">false</span>, lt : Bool = <span class="n">false</span>, fields : Enumerable(String))
+
+        <a class="method-permalink" href="#hexpireat%28key%3AString%2Cexpiration%3ATime%7CString%7CInt%2C%2A%2Cnx%3ABool%3Dfalse%2Cxx%3ABool%3Dfalse%2Cgt%3ABool%3Dfalse%2Clt%3ABool%3Dfalse%2Cfields%3AEnumerable%28String%29%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Expire <code>fields</code> in the hash stored in <code>key</code> at the given <code>expiration</code> time,
+with 1-second precision. An <code>Int</code> or <code>String</code> <code>expiration</code> is a Unix timestamp
+in seconds. If <code>expiration</code> is in the past, the fields are deleted and their
+result is <code>2</code>. See <code><a href="../../Redis/Commands/Hash.html#hexpire%28key%3AString%2Cttl%3ATime%3A%3ASpan%7CString%7CInt%2C%2A%2Cnx%3ABool%3Dfalse%2Cxx%3ABool%3Dfalse%2Cgt%3ABool%3Dfalse%2Clt%3ABool%3Dfalse%2Cfields%3AEnumerable%28String%29%29-instance-method">#hexpire</a></code> for the options and the values in the returned
+<code>Array</code>.</p>
+<pre><code class="language-crystal">redis.hset <span class="s">&quot;session:1234&quot;</span>, token: <span class="s">&quot;abc123&quot;</span>
+redis.hexpireat <span class="s">&quot;session:1234&quot;</span>, <span class="n">1</span>.hour.from_now, fields: <span class="s">%w[token]</span>
+<span class="c"># =&gt; [1]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L425" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1085,7 +1324,7 @@ redis.hget <span class="s">&quot;person:jamie&quot;</span>, <span class="s">&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/hash.cr#L38" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L38" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1109,7 +1348,59 @@ redis.hgetall <span class="s">&quot;person:jamie&quot;</span>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/hash.cr#L49" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L49" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hgetdel(key:String,fields:Enumerable(String))-instance-method">
+      <div class="signature">
+        
+        def <strong>hgetdel</strong>(key : String, fields : Enumerable(String))
+
+        <a class="method-permalink" href="#hgetdel%28key%3AString%2Cfields%3AEnumerable%28String%29%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return and delete <code>fields</code> in the hash stored in <code>key</code>.</p>
+<pre><code class="language-crystal">user_ids_for_tokens <span class="o">=</span> redis.getdel(<span class="s">&quot;one_time_use_tokens&quot;</span>, tokens)</code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L75" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hgetdel(key:String,*fields:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>hgetdel</strong>(key : String, *fields : String)
+
+        <a class="method-permalink" href="#hgetdel%28key%3AString%2C%2Afields%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return and delete <code>fields</code> in the hash stored in <code>key</code>. This overload is an
+optimization that minimizes heap allocations in the client and is also
+useful when you're only passing a single field.</p>
+<pre><code class="language-crystal">token <span class="o">=</span> <span class="s">&quot;abc123&quot;</span>
+user_id <span class="o">=</span> <span class="s">&quot;1234&quot;</span>
+
+redis.hset <span class="s">&quot;one_time_use_tokens&quot;</span>, {token <span class="o">=&gt;</span> user_id}
+
+user_id_for_token <span class="o">=</span> redis.getdel <span class="s">&quot;one_time_use_tokens&quot;</span>, token
+<span class="c"># =&gt; [&quot;1234&quot;]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L66" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1134,7 +1425,60 @@ redis.hincrby <span class="s">&quot;posts:</span><span class="i">#{</span>id<spa
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/hash.cr#L169" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L285" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hkeys(key:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>hkeys</strong>(key : String)
+
+        <a class="method-permalink" href="#hkeys%28key%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return the field names of the hash stored in <code>key</code>.</p>
+<p><span class="flag yellow">WARNING</span>  The <code>HKEYS</code> command doesn't accept any options for pagination, so
+this will return all fields in a hash even if there are millions of them.
+Use the <code><a href="../../Redis/Client.html#hscan_each%28key%3AString%2C%2A%2Cmatchpattern%3AString%7CNil%3Dnil%2Ccount%3AString%7CInt%7CNil%3Dnil%2C%26%29%3ANil-instance-method">Redis::Client#hscan_each</a></code> method if you need to paginate a hash.</p>
+<pre><code class="language-crystal">redis.hset <span class="s">&quot;user:1234&quot;</span>,
+  id: <span class="s">&quot;1234&quot;</span>,
+  email: <span class="s">&quot;user@example.com&quot;</span>,
+  created_at: <span class="s">&quot;1794283537&quot;</span>
+
+redis.hkeys(<span class="s">&quot;user:1234&quot;</span>) <span class="c"># =&gt; [&quot;id&quot;, &quot;email&quot;, &quot;created_at&quot;]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L570" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hlen(key:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>hlen</strong>(key : String)
+
+        <a class="method-permalink" href="#hlen%28key%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return the number of fields in the hash stored in <code>key</code>.</p>
+<pre><code class="language-crystal">redis.hset <span class="s">&quot;auth_tokens&quot;</span>, {<span class="s">&quot;abc123&quot;</span> <span class="o">=&gt;</span> <span class="s">&quot;1234&quot;</span>, <span class="s">&quot;def456&quot;</span> <span class="o">=&gt;</span> <span class="s">&quot;5678&quot;</span>}
+redis.hlen(<span class="s">&quot;auth_tokens&quot;</span>) <span class="c"># =&gt; 2</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L89" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1158,7 +1502,7 @@ redis.hmget <span class="s">&quot;person:jamie&quot;</span>, <span class="s">%w[
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/hash.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L111" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1182,7 +1526,7 @@ redis.hmget <span class="s">&quot;person:jamie&quot;</span>, <span class="s">&qu
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/hash.cr#L60" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L100" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1197,13 +1541,160 @@ redis.hmget <span class="s">&quot;person:jamie&quot;</span>, <span class="s">&qu
       
         <div class="doc">
           
-          <p><span class="flag red">DEPRECATED</span>  The Redis HMSET command is deprecated. Use HSET instead. This method will be removed in v1.0.0 of this shard. See https://redis.io/commands/hmset/</p>
+          <p>Set the values for the fields in <code>data</code> in the hash stored in <code>key</code>,
+returning <code>&quot;OK&quot;</code>.</p>
+<pre><code class="language-crystal">redis.hmset <span class="s">&quot;person:jamie&quot;</span>, {<span class="s">&quot;email&quot;</span> <span class="o">=&gt;</span> <span class="s">&quot;jamie@example.com&quot;</span>, <span class="s">&quot;name&quot;</span> <span class="o">=&gt;</span> <span class="s">&quot;Jamie&quot;</span>}
+<span class="c"># =&gt; &quot;OK&quot;</span></code></pre>
+<p><span class="flag red">DEPRECATED</span>  The Redis HMSET command is deprecated. Use HSET instead. This method will be removed in v1.0.0 of this shard. See https://redis.io/commands/hmset/</p>
         </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/hash.cr#L200" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L600" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hpersist(key:String,fields:Enumerable(String))-instance-method">
+      <div class="signature">
+        
+        def <strong>hpersist</strong>(key : String, fields : Enumerable(String))
+
+        <a class="method-permalink" href="#hpersist%28key%3AString%2Cfields%3AEnumerable%28String%29%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Remove the expiration from <code>fields</code> in the hash stored in <code>key</code>. Returns an
+<code>Array</code> containing one result for each of the <code>fields</code>, in the same order:</p>
+<ul>
+<li><code>1</code>: the expiration was removed</li>
+<li><code>-1</code>: the field exists but has no expiration</li>
+<li><code>-2</code>: the field or the key does not exist</li>
+</ul>
+<pre><code class="language-crystal">redis.hset <span class="s">&quot;session:1234&quot;</span>, token: <span class="s">&quot;abc123&quot;</span>, csrf: <span class="s">&quot;def456&quot;</span>
+redis.hexpire <span class="s">&quot;session:1234&quot;</span>, <span class="n">1</span>.hour, fields: <span class="s">%w[token]</span>
+redis.hpersist <span class="s">&quot;session:1234&quot;</span>, <span class="s">%w[token csrf nonexistent]</span>
+<span class="c"># =&gt; [1, -1, -2]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L518" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hpersist(key:String,*fields:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>hpersist</strong>(key : String, *fields : String)
+
+        <a class="method-permalink" href="#hpersist%28key%3AString%2C%2Afields%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Remove the expiration from <code>fields</code> in the hash stored in <code>key</code>. Returns an
+<code>Array</code> containing one result for each of the <code>fields</code>, in the same order:</p>
+<ul>
+<li><code>1</code>: the expiration was removed</li>
+<li><code>-1</code>: the field exists but has no expiration</li>
+<li><code>-2</code>: the field or the key does not exist</li>
+</ul>
+<pre><code class="language-crystal">redis.hset <span class="s">&quot;session:1234&quot;</span>, token: <span class="s">&quot;abc123&quot;</span>, csrf: <span class="s">&quot;def456&quot;</span>
+redis.hexpire <span class="s">&quot;session:1234&quot;</span>, <span class="n">1</span>.hour, fields: <span class="s">%w[token]</span>
+redis.hpersist <span class="s">&quot;session:1234&quot;</span>, <span class="s">&quot;token&quot;</span>, <span class="s">&quot;csrf&quot;</span>, <span class="s">&quot;nonexistent&quot;</span>
+<span class="c"># =&gt; [1, -1, -2]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L501" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hpexpire(key:String,ttl:Time::Span|String|Int,*,nx:Bool=false,xx:Bool=false,gt:Bool=false,lt:Bool=false,fields:Enumerable(String))-instance-method">
+      <div class="signature">
+        
+        def <strong>hpexpire</strong>(key : String, ttl : Time::Span | String | Int, *, nx : Bool = <span class="n">false</span>, xx : Bool = <span class="n">false</span>, gt : Bool = <span class="n">false</span>, lt : Bool = <span class="n">false</span>, fields : Enumerable(String))
+
+        <a class="method-permalink" href="#hpexpire%28key%3AString%2Cttl%3ATime%3A%3ASpan%7CString%7CInt%2C%2A%2Cnx%3ABool%3Dfalse%2Cxx%3ABool%3Dfalse%2Cgt%3ABool%3Dfalse%2Clt%3ABool%3Dfalse%2Cfields%3AEnumerable%28String%29%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Expire <code>fields</code> in the hash stored in <code>key</code> after <code>ttl</code>, with 1ms precision.
+See <code><a href="../../Redis/Commands/Hash.html#hexpire%28key%3AString%2Cttl%3ATime%3A%3ASpan%7CString%7CInt%2C%2A%2Cnx%3ABool%3Dfalse%2Cxx%3ABool%3Dfalse%2Cgt%3ABool%3Dfalse%2Clt%3ABool%3Dfalse%2Cfields%3AEnumerable%28String%29%29-instance-method">#hexpire</a></code> for the options and the values in the returned <code>Array</code>.</p>
+<pre><code class="language-crystal">redis.hset <span class="s">&quot;session:1234&quot;</span>, token: <span class="s">&quot;abc123&quot;</span>
+redis.hpexpire <span class="s">&quot;session:1234&quot;</span>, <span class="n">1500</span>.milliseconds, fields: <span class="s">%w[token]</span>
+<span class="c"># =&gt; [1]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L388" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hpexpireat(key:String,expiration:Time|String|Int,*,nx:Bool=false,xx:Bool=false,gt:Bool=false,lt:Bool=false,fields:Enumerable(String))-instance-method">
+      <div class="signature">
+        
+        def <strong>hpexpireat</strong>(key : String, expiration : Time | String | Int, *, nx : Bool = <span class="n">false</span>, xx : Bool = <span class="n">false</span>, gt : Bool = <span class="n">false</span>, lt : Bool = <span class="n">false</span>, fields : Enumerable(String))
+
+        <a class="method-permalink" href="#hpexpireat%28key%3AString%2Cexpiration%3ATime%7CString%7CInt%2C%2A%2Cnx%3ABool%3Dfalse%2Cxx%3ABool%3Dfalse%2Cgt%3ABool%3Dfalse%2Clt%3ABool%3Dfalse%2Cfields%3AEnumerable%28String%29%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Expire <code>fields</code> in the hash stored in <code>key</code> at the given <code>expiration</code> time,
+with 1ms precision. An <code>Int</code> or <code>String</code> <code>expiration</code> is a Unix timestamp in
+milliseconds. If <code>expiration</code> is in the past, the fields are deleted and their
+result is <code>2</code>. See <code><a href="../../Redis/Commands/Hash.html#hexpire%28key%3AString%2Cttl%3ATime%3A%3ASpan%7CString%7CInt%2C%2A%2Cnx%3ABool%3Dfalse%2Cxx%3ABool%3Dfalse%2Cgt%3ABool%3Dfalse%2Clt%3ABool%3Dfalse%2Cfields%3AEnumerable%28String%29%29-instance-method">#hexpire</a></code> for the options and the values in the returned
+<code>Array</code>.</p>
+<pre><code class="language-crystal">redis.hset <span class="s">&quot;session:1234&quot;</span>, token: <span class="s">&quot;abc123&quot;</span>
+redis.hpexpireat <span class="s">&quot;session:1234&quot;</span>, <span class="n">1</span>.hour.from_now, fields: <span class="s">%w[token]</span>
+<span class="c"># =&gt; [1]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L462" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hpttl(key:String,*fields:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>hpttl</strong>(key : String, *fields : String)
+
+        <a class="method-permalink" href="#hpttl%28key%3AString%2C%2Afields%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return an <code>Array</code> containing the time to live in milliseconds of each of the
+<code>fields</code> in the hash stored in <code>key</code>, in the same order. A value of <code>-1</code> means
+the field exists but has no expiration, and <code>-2</code> means the field or the key
+does not exist.</p>
+<pre><code class="language-crystal">redis.hset <span class="s">&quot;session:1234&quot;</span>, token: <span class="s">&quot;abc123&quot;</span>, csrf: <span class="s">&quot;def456&quot;</span>
+redis.hexpire <span class="s">&quot;session:1234&quot;</span>, <span class="n">1</span>.hour, fields: <span class="s">%w[token]</span>
+redis.hpttl <span class="s">&quot;session:1234&quot;</span>, <span class="s">&quot;token&quot;</span>, <span class="s">&quot;csrf&quot;</span>, <span class="s">&quot;nonexistent&quot;</span>
+<span class="c"># =&gt; [3600000, -1, -2]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L552" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1237,7 +1728,7 @@ this method directly.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/hash.cr#L191" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L307" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1263,7 +1754,7 @@ redis.hset <span class="s">&quot;person:jamie&quot;</span>, <span class="s">%w[a
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/hash.cr#L120" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L160" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1288,7 +1779,7 @@ redis.hset <span class="s">&quot;person:jamie&quot;</span>, {<span class="s">&qu
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/hash.cr#L137" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L177" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1314,7 +1805,7 @@ redis.hset <span class="s">&quot;person:jamie&quot;</span>, <span class="s">&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/hash.cr#L106" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L146" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1339,7 +1830,45 @@ redis.hset <span class="s">&quot;person:jamie&quot;</span>, admin: <span class="
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/hash.cr#L87" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L127" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hsetex(key:String,fields:::Hash(String,String)|NamedTuple,*,fnx:Bool=false,fxx:Bool=false,ex:Time::Span|String|Int|Nil=nil,px:Time::Span|String|Int|Nil=nil,exat:Time|String|Int|Nil=nil,pxat:Time|String|Int|Nil=nil,keepttl:Bool=false)-instance-method">
+      <div class="signature">
+        
+        def <strong>hsetex</strong>(key : String, fields : ::Hash(String, String) | NamedTuple, *, fnx : Bool = <span class="n">false</span>, fxx : Bool = <span class="n">false</span>, ex : Time::Span | String | Int | Nil = <span class="n">nil</span>, px : Time::Span | String | Int | Nil = <span class="n">nil</span>, exat : Time | String | Int | Nil = <span class="n">nil</span>, pxat : Time | String | Int | Nil = <span class="n">nil</span>, keepttl : Bool = <span class="n">false</span>)
+
+        <a class="method-permalink" href="#hsetex%28key%3AString%2Cfields%3A%3A%3AHash%28String%2CString%29%7CNamedTuple%2C%2A%2Cfnx%3ABool%3Dfalse%2Cfxx%3ABool%3Dfalse%2Cex%3ATime%3A%3ASpan%7CString%7CInt%7CNil%3Dnil%2Cpx%3ATime%3A%3ASpan%7CString%7CInt%7CNil%3Dnil%2Cexat%3ATime%7CString%7CInt%7CNil%3Dnil%2Cpxat%3ATime%7CString%7CInt%7CNil%3Dnil%2Ckeepttl%3ABool%3Dfalse%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Set the values for <code>fields</code> in the hash stored in <code>key</code>, optionally setting
+or preserving their expiration. Returns <code>1</code> if the fields were set or <code>0</code> if
+they were not. The fields are set all-or-nothing, so if <code>fnx</code> or <code>fxx</code>
+excludes any one of them, none of them are set.</p>
+<ul>
+<li><code>fnx</code>: only set the fields if none of them exist</li>
+<li><code>fxx</code>: only set the fields if all of them exist</li>
+<li><code>ex</code>: expire the fields after this duration, with 1-second precision</li>
+<li><code>px</code>: expire the fields after this duration, with 1ms precision</li>
+<li><code>exat</code>: expire the fields at this time, with 1-second precision</li>
+<li><code>pxat</code>: expire the fields at this time, with 1ms precision</li>
+<li><code>keepttl</code>: keep the expiration the fields already have</li>
+</ul>
+<p><span class="flag purple">NOTE</span>  Raises <code>ArgumentError</code> if you pass more than one of <code>ex</code>, <code>px</code>, <code>exat</code>,
+<code>pxat</code>, and <code>keepttl</code>, or if you pass both <code>fnx</code> and <code>fxx</code>.</p>
+<pre><code class="language-crystal">redis.hsetex <span class="s">&quot;session:1234&quot;</span>, {token: <span class="s">&quot;abc123&quot;</span>}, ex: <span class="n">1</span>.hour                        <span class="c"># =&gt; 1</span>
+redis.hsetex <span class="s">&quot;session:1234&quot;</span>, {<span class="s">&quot;token&quot;</span> <span class="o">=&gt;</span> <span class="s">&quot;def456&quot;</span>, <span class="s">&quot;csrf&quot;</span> <span class="o">=&gt;</span> <span class="s">&quot;ghi789&quot;</span>}, fnx: <span class="n">true</span> <span class="c"># =&gt; 0</span>
+redis.hsetex <span class="s">&quot;session:1234&quot;</span>, {token: <span class="s">&quot;def456&quot;</span>}, keepttl: <span class="n">true</span>                     <span class="c"># =&gt; 1</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L207" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1367,7 +1896,90 @@ redis.hsetnx <span class="s">&quot;job:</span><span class="i">#{</span>id<span c
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/hash.cr#L157" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L262" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hstrlen(key:String,field:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>hstrlen</strong>(key : String, field : String)
+
+        <a class="method-permalink" href="#hstrlen%28key%3AString%2Cfield%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return the length of the value of <code>field</code> in the hash stored in <code>key</code>, or <code>0</code>
+if either the field or the key does not exist.</p>
+<pre><code class="language-crystal">redis.hset <span class="s">&quot;person:jamie&quot;</span>, name: <span class="s">&quot;Jamie&quot;</span>
+redis.hstrlen <span class="s">&quot;person:jamie&quot;</span>, <span class="s">&quot;name&quot;</span>        <span class="c"># =&gt; 5</span>
+redis.hstrlen <span class="s">&quot;person:jamie&quot;</span>, <span class="s">&quot;nonexistent&quot;</span> <span class="c"># =&gt; 0</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L323" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="httl(key:String,*fields:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>httl</strong>(key : String, *fields : String)
+
+        <a class="method-permalink" href="#httl%28key%3AString%2C%2Afields%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return an <code>Array</code> containing the time to live in seconds of each of the
+<code>fields</code> in the hash stored in <code>key</code>, in the same order. A value of <code>-1</code> means
+the field exists but has no expiration, and <code>-2</code> means the field or the key
+does not exist.</p>
+<pre><code class="language-crystal">redis.hset <span class="s">&quot;session:1234&quot;</span>, token: <span class="s">&quot;abc123&quot;</span>, csrf: <span class="s">&quot;def456&quot;</span>
+redis.hexpire <span class="s">&quot;session:1234&quot;</span>, <span class="n">1</span>.hour, fields: <span class="s">%w[token]</span>
+redis.httl <span class="s">&quot;session:1234&quot;</span>, <span class="s">&quot;token&quot;</span>, <span class="s">&quot;csrf&quot;</span>, <span class="s">&quot;nonexistent&quot;</span>
+<span class="c"># =&gt; [3600, -1, -2]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L537" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hvals(key:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>hvals</strong>(key : String)
+
+        <a class="method-permalink" href="#hvals%28key%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return the field values of the hash stored in <code>key</code>.</p>
+<p><span class="flag yellow">WARNING</span>  The <code>HVALS</code> command doesn't accept any options for pagination, so
+this will return all fields in a hash even if there are millions of them.
+Use the <code><a href="../../Redis/Client.html#hscan_each%28key%3AString%2C%2A%2Cmatchpattern%3AString%7CNil%3Dnil%2Ccount%3AString%7CInt%7CNil%3Dnil%2C%26%29%3ANil-instance-method">Redis::Client#hscan_each</a></code> method if you need to paginate a hash.</p>
+<pre><code class="language-crystal">redis.hset <span class="s">&quot;user:1234&quot;</span>,
+  id: <span class="s">&quot;1234&quot;</span>,
+  email: <span class="s">&quot;user@example.com&quot;</span>,
+  created_at: <span class="s">&quot;1794283537&quot;</span>
+
+redis.hvals(<span class="s">&quot;user:1234&quot;</span>) <span class="c"># =&gt; [&quot;1234&quot;, &quot;user@example.com&quot;, &quot;1794283537&quot;]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/hash.cr#L588" target="_blank">View source</a>]
         
       </div>
     </div>

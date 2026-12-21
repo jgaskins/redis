@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Crystal Docs 1.18.2">
-<meta name="crystal_docs.project_version" content="0.16.0">
+<meta name="crystal_docs.project_version" content="0.17.0">
 <meta name="crystal_docs.project_name" content="redis">
 
 
@@ -14,7 +14,7 @@
 <script type="text/javascript" src="../js/doc.js"></script>
 
   <meta name="repository-name" content="redis">
-  <title>Redis::TimeSeries(Runnable) - redis 0.16.0</title>
+  <title>Redis::TimeSeries(Runnable) - redis 0.17.0</title>
   <script type="text/javascript">
     CrystalDocs.base_path = "../";
   </script>
@@ -45,7 +45,7 @@
       </h1>
 
       <span class="project-version">
-        0.16.0
+        0.17.0
       </span>
     </div>
   </div>
@@ -181,6 +181,16 @@
       <a href="../Redis/Commands/SortedSet.html">SortedSet</a>
       
         <ul>
+  
+  <li class=" " data-id="redis/Redis/Commands/SortedSet/ZINTERAggregate" data-name="redis::commands::sortedset::zinteraggregate">
+      <a href="../Redis/Commands/SortedSet/ZINTERAggregate.html">ZINTERAggregate</a>
+      
+    </li>
+  
+  <li class=" " data-id="redis/Redis/Commands/SortedSet/ZMPOPSide" data-name="redis::commands::sortedset::zmpopside">
+      <a href="../Redis/Commands/SortedSet/ZMPOPSide.html">ZMPOPSide</a>
+      
+    </li>
   
   <li class=" " data-id="redis/Redis/Commands/SortedSet/ZRangeOrder" data-name="redis::commands::sortedset::zrangeorder">
       <a href="../Redis/Commands/SortedSet/ZRangeOrder.html">ZRangeOrder</a>
@@ -479,6 +489,26 @@
   
 </ul>
 
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class="parent " data-id="redis/Redis/SentinelClient" data-name="redis::sentinelclient">
+      <a href="../Redis/SentinelClient.html">SentinelClient</a>
+      
+        <ul>
+  
+  <li class=" " data-id="redis/Redis/SentinelClient/MasterChange" data-name="redis::sentinelclient::masterchange">
+      <a href="../Redis/SentinelClient/MasterChange.html">MasterChange</a>
+      
+    </li>
+  
+  <li class=" " data-id="redis/Redis/SentinelClient/SentinelInfo" data-name="redis::sentinelclient::sentinelinfo">
+      <a href="../Redis/SentinelClient/SentinelInfo.html">SentinelInfo</a>
       
     </li>
   
@@ -868,7 +898,7 @@
   </h2>
   
     
-      <a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/time_series.cr#L13" target="_blank">
+      <a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/time_series.cr#L13" target="_blank">
         time_series.cr
       </a>
     
@@ -933,6 +963,16 @@
     
       <li class="entry-summary">
         <a href="#mrange%28time_range%3A%3A%3ARange%28Time%2CTime%7CNil%29%2Cfilter%3AArray%28String%29%2Cfilter_by_ts%3AEnumerable%28Time%29%7CNil%3Dnil%2Cfilter_by_value%3A%3A%3ARange%28Float64%2CFloat64%29%7CNil%3Dnil%2Cwithlabels%3ABool%7CNil%3Dnil%2Cselected_labels%3AEnumerable%28String%29%7CNil%3Dnil%2Ccount%3AInt%7CNil%3Dnil%2Caggregation%3AAggregation%7CNil%3Dnil%2Cgroupby%3AString%7CNil%3Dnil%2Creduce%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#mrange</strong>(time_range : ::Range(Time, Time | Nil), filter : Array(String), filter_by_ts : Enumerable(Time) | Nil = <span class="n">nil</span>, filter_by_value : ::Range(Float64, Float64) | Nil = <span class="n">nil</span>, withlabels : Bool | Nil = <span class="n">nil</span>, selected_labels : Enumerable(String) | Nil = <span class="n">nil</span>, count : Int | Nil = <span class="n">nil</span>, aggregation : Aggregation | Nil = <span class="n">nil</span>, groupby : String | Nil = <span class="n">nil</span>, reduce : String | Nil = <span class="n">nil</span>)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#nrange%28keys%3AEnumerable%28String%29%2Ctime_range%3A%3A%3ARange%28Time%7CNil%2CTime%7CNil%29%2C%2A%2Clatest%3ABool%3Dfalse%2Cfilter_by_value%3A%3A%3ARange%28Float64%2CFloat64%29%7CNil%3Dnil%2Caggregation%3AAggregation%7CNil%3Dnil%2Ccount%3AInt32%7CNil%3Dnil%29-instance-method" class="signature"><strong>#nrange</strong>(keys : Enumerable(String), time_range : ::Range(Time | Nil, Time | Nil), *, latest : Bool = <span class="n">false</span>, filter_by_value : ::Range(Float64, Float64) | Nil = <span class="n">nil</span>, aggregation : Aggregation | Nil = <span class="n">nil</span>, count : Int32 | Nil = <span class="n">nil</span>)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#nrevrange%28keys%3AEnumerable%28String%29%2Ctime_range%3A%3A%3ARange%28Time%7CNil%2CTime%7CNil%29%2C%2A%2Clatest%3ABool%3Dfalse%2Cfilter_by_value%3A%3A%3ARange%28Float64%2CFloat64%29%7CNil%3Dnil%2Caggregation%3AAggregation%7CNil%3Dnil%2Ccount%3AInt32%7CNil%3Dnil%29-instance-method" class="signature"><strong>#nrevrange</strong>(keys : Enumerable(String), time_range : ::Range(Time | Nil, Time | Nil), *, latest : Bool = <span class="n">false</span>, filter_by_value : ::Range(Float64, Float64) | Nil = <span class="n">nil</span>, aggregation : Aggregation | Nil = <span class="n">nil</span>, count : Int32 | Nil = <span class="n">nil</span>)</a>
         
       </li>
     
@@ -1020,7 +1060,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/time_series.cr#L54" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/time_series.cr#L54" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1036,7 +1076,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/time_series.cr#L91" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/time_series.cr#L91" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1052,7 +1092,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/time_series.cr#L153" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/time_series.cr#L153" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1068,7 +1108,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/time_series.cr#L18" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/time_series.cr#L18" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1084,7 +1124,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/time_series.cr#L126" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/time_series.cr#L126" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1100,7 +1140,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/time_series.cr#L145" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/time_series.cr#L145" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1116,7 +1156,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/time_series.cr#L181" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/time_series.cr#L181" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1132,7 +1172,39 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/time_series.cr#L207" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/time_series.cr#L207" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="nrange(keys:Enumerable(String),time_range:::Range(Time|Nil,Time|Nil),*,latest:Bool=false,filter_by_value:::Range(Float64,Float64)|Nil=nil,aggregation:Aggregation|Nil=nil,count:Int32|Nil=nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>nrange</strong>(keys : Enumerable(String), time_range : ::Range(Time | Nil, Time | Nil), *, latest : Bool = <span class="n">false</span>, filter_by_value : ::Range(Float64, Float64) | Nil = <span class="n">nil</span>, aggregation : <a href="../Redis/TimeSeries/Aggregation.html">Aggregation</a> | Nil = <span class="n">nil</span>, count : Int32 | Nil = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#nrange%28keys%3AEnumerable%28String%29%2Ctime_range%3A%3A%3ARange%28Time%7CNil%2CTime%7CNil%29%2C%2A%2Clatest%3ABool%3Dfalse%2Cfilter_by_value%3A%3A%3ARange%28Float64%2CFloat64%29%7CNil%3Dnil%2Caggregation%3AAggregation%7CNil%3Dnil%2Ccount%3AInt32%7CNil%3Dnil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/time_series.cr#L306" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="nrevrange(keys:Enumerable(String),time_range:::Range(Time|Nil,Time|Nil),*,latest:Bool=false,filter_by_value:::Range(Float64,Float64)|Nil=nil,aggregation:Aggregation|Nil=nil,count:Int32|Nil=nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>nrevrange</strong>(keys : Enumerable(String), time_range : ::Range(Time | Nil, Time | Nil), *, latest : Bool = <span class="n">false</span>, filter_by_value : ::Range(Float64, Float64) | Nil = <span class="n">nil</span>, aggregation : <a href="../Redis/TimeSeries/Aggregation.html">Aggregation</a> | Nil = <span class="n">nil</span>, count : Int32 | Nil = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#nrevrange%28keys%3AEnumerable%28String%29%2Ctime_range%3A%3A%3ARange%28Time%7CNil%2CTime%7CNil%29%2C%2A%2Clatest%3ABool%3Dfalse%2Cfilter_by_value%3A%3A%3ARange%28Float64%2CFloat64%29%7CNil%3Dnil%2Caggregation%3AAggregation%7CNil%3Dnil%2Ccount%3AInt32%7CNil%3Dnil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/time_series.cr#L375" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1148,7 +1220,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/time_series.cr#L149" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/time_series.cr#L149" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1164,7 +1236,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/time_series.cr#L130" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/time_series.cr#L130" target="_blank">View source</a>]
         
       </div>
     </div>

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Crystal Docs 1.18.2">
-<meta name="crystal_docs.project_version" content="0.16.0">
+<meta name="crystal_docs.project_version" content="0.17.0">
 <meta name="crystal_docs.project_name" content="redis">
 
 
@@ -14,7 +14,7 @@
 <script type="text/javascript" src="../js/doc.js"></script>
 
   <meta name="repository-name" content="redis">
-  <title>Redis::Subscription - redis 0.16.0</title>
+  <title>Redis::Subscription - redis 0.17.0</title>
   <script type="text/javascript">
     CrystalDocs.base_path = "../";
   </script>
@@ -45,7 +45,7 @@
       </h1>
 
       <span class="project-version">
-        0.16.0
+        0.17.0
       </span>
     </div>
   </div>
@@ -181,6 +181,16 @@
       <a href="../Redis/Commands/SortedSet.html">SortedSet</a>
       
         <ul>
+  
+  <li class=" " data-id="redis/Redis/Commands/SortedSet/ZINTERAggregate" data-name="redis::commands::sortedset::zinteraggregate">
+      <a href="../Redis/Commands/SortedSet/ZINTERAggregate.html">ZINTERAggregate</a>
+      
+    </li>
+  
+  <li class=" " data-id="redis/Redis/Commands/SortedSet/ZMPOPSide" data-name="redis::commands::sortedset::zmpopside">
+      <a href="../Redis/Commands/SortedSet/ZMPOPSide.html">ZMPOPSide</a>
+      
+    </li>
   
   <li class=" " data-id="redis/Redis/Commands/SortedSet/ZRangeOrder" data-name="redis::commands::sortedset::zrangeorder">
       <a href="../Redis/Commands/SortedSet/ZRangeOrder.html">ZRangeOrder</a>
@@ -479,6 +489,26 @@
   
 </ul>
 
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class="parent " data-id="redis/Redis/SentinelClient" data-name="redis::sentinelclient">
+      <a href="../Redis/SentinelClient.html">SentinelClient</a>
+      
+        <ul>
+  
+  <li class=" " data-id="redis/Redis/SentinelClient/MasterChange" data-name="redis::sentinelclient::masterchange">
+      <a href="../Redis/SentinelClient/MasterChange.html">MasterChange</a>
+      
+    </li>
+  
+  <li class=" " data-id="redis/Redis/SentinelClient/SentinelInfo" data-name="redis::sentinelclient::sentinelinfo">
+      <a href="../Redis/SentinelClient/SentinelInfo.html">SentinelInfo</a>
       
     </li>
   
@@ -839,8 +869,8 @@
 
   <p>The <code><a href="../Redis/Subscription.html">Subscription</a></code> is what is yielded to a <code><a href="../Redis/Connection.html#subscribe%28%2Achannels%3AString%2C%26block%3ASubscription%2Cself-%3E%29-instance-method">Connection#subscribe</a></code> block. It
 is used to setup callbacks when messages come in, the connection is
-subscribed to other channels or patterns, or unsubscribed from any channels
-or patterns.</p>
+subscribed to other channels, patterns, or sharded channels, or unsubscribed
+from any of them.</p>
 <pre><code class="language-crystal">redis.subscribe <span class="s">&quot;channel1&quot;</span>, <span class="s">&quot;channel2&quot;</span> <span class="k">do</span> <span class="o">|</span>subscription, connection<span class="o">|</span>
   subscription.on_message <span class="k">do</span> <span class="o">|</span>channel, message<span class="o">|</span>
     <span class="k">if</span> message <span class="o">==</span> <span class="s">&quot;unsubscribe&quot;</span>
@@ -864,6 +894,7 @@ or patterns.</p>
 <ul>
 <li><a href="https://redis.io/commands/subscribe/"><code>SUBSCRIBE</code></a></li>
 <li><a href="https://redis.io/commands/psubscribe/"><code>PSUBSCRIBE</code></a></li>
+<li><a href="https://redis.io/commands/ssubscribe/"><code>SSUBSCRIBE</code></a></li>
 </ul>
 
 
@@ -891,7 +922,7 @@ or patterns.</p>
   </h2>
   
     
-      <a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/connection.cr#L450" target="_blank">
+      <a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/connection.cr#L458" target="_blank">
         connection.cr
       </a>
     
@@ -921,6 +952,8 @@ or patterns.</p>
     
       <li class="entry-summary">
         <a href="#close-instance-method" class="signature"><strong>#close</strong></a>
+        
+          <div class="summary"><p>Unsubscribe from all channels, patterns, and sharded channels tracked by this subscription.</p></div>
         
       </li>
     
@@ -1003,10 +1036,16 @@ or patterns.</p>
         <a class="method-permalink" href="#close-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Unsubscribe from all channels, patterns, and sharded channels tracked by
+this subscription.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/connection.cr#L537" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/connection.cr#L568" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1030,7 +1069,7 @@ or patterns.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/connection.cr#L467" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/connection.cr#L477" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1052,7 +1091,7 @@ channel.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/connection.cr#L473" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/connection.cr#L483" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1074,7 +1113,7 @@ another channel.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/connection.cr#L479" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/connection.cr#L489" target="_blank">View source</a>]
         
       </div>
     </div>

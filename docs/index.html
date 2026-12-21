@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Crystal Docs 1.18.2">
-<meta name="crystal_docs.project_version" content="0.16.0">
+<meta name="crystal_docs.project_version" content="0.17.0">
 <meta name="crystal_docs.project_name" content="redis">
 
 
@@ -14,7 +14,7 @@
 <script type="text/javascript" src="js/doc.js"></script>
 
   <meta name="repository-name" content="redis">
-  <title>redis 0.16.0</title>
+  <title>redis 0.17.0</title>
   <script type="text/javascript">
   CrystalDocs.base_path = "";
   </script>
@@ -45,7 +45,7 @@
       </h1>
 
       <span class="project-version">
-        0.16.0
+        0.17.0
       </span>
     </div>
   </div>
@@ -181,6 +181,16 @@
       <a href="Redis/Commands/SortedSet.html">SortedSet</a>
       
         <ul>
+  
+  <li class=" " data-id="redis/Redis/Commands/SortedSet/ZINTERAggregate" data-name="redis::commands::sortedset::zinteraggregate">
+      <a href="Redis/Commands/SortedSet/ZINTERAggregate.html">ZINTERAggregate</a>
+      
+    </li>
+  
+  <li class=" " data-id="redis/Redis/Commands/SortedSet/ZMPOPSide" data-name="redis::commands::sortedset::zmpopside">
+      <a href="Redis/Commands/SortedSet/ZMPOPSide.html">ZMPOPSide</a>
+      
+    </li>
   
   <li class=" " data-id="redis/Redis/Commands/SortedSet/ZRangeOrder" data-name="redis::commands::sortedset::zrangeorder">
       <a href="Redis/Commands/SortedSet/ZRangeOrder.html">ZRangeOrder</a>
@@ -479,6 +489,26 @@
   
 </ul>
 
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class="parent " data-id="redis/Redis/SentinelClient" data-name="redis::sentinelclient">
+      <a href="Redis/SentinelClient.html">SentinelClient</a>
+      
+        <ul>
+  
+  <li class=" " data-id="redis/Redis/SentinelClient/MasterChange" data-name="redis::sentinelclient::masterchange">
+      <a href="Redis/SentinelClient/MasterChange.html">MasterChange</a>
+      
+    </li>
+  
+  <li class=" " data-id="redis/Redis/SentinelClient/SentinelInfo" data-name="redis::sentinelclient::sentinelinfo">
+      <a href="Redis/SentinelClient/SentinelInfo.html">SentinelInfo</a>
       
     </li>
   
@@ -966,6 +996,26 @@ redis <span class="o">=</span> <span class="t">Redis</span><span class="t">::</s
 redis <span class="o">=</span> <span class="t">Redis</span><span class="t">::</span><span class="t">Client</span>.new(<span class="t">URI</span>.parse(<span class="s">&quot;redis://localhost:6379/0</span><span class="i">#{</span>params<span class="i">}</span><span class="s">&quot;</span>))
 <span class="c"># or direct connections</span>
 redis <span class="o">=</span> <span class="t">Redis</span><span class="t">::</span><span class="t">Connection</span>.new(<span class="t">URI</span>.parse(<span class="s">&quot;redis://localhost:6379/0</span><span class="i">#{</span>params<span class="i">}</span><span class="s">&quot;</span>))</code></pre>
+<h3><a id="sentinel" class="anchor" href="#sentinel">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Sentinel</h3>
+<p>For deployments managed by <a href="https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/">Redis Sentinel</a>, <code><a href="Redis/SentinelClient.html">Redis::SentinelClient</a></code> is a drop-in replacement for <code><a href="Redis/Client.html">Redis::Client</a></code> that discovers the master automatically and follows failovers.</p>
+<pre><code class="language-crystal"><span class="k">require</span> <span class="s">&quot;redis/sentinel_client&quot;</span>
+
+redis <span class="o">=</span> <span class="t">Redis</span><span class="t">::</span><span class="t">SentinelClient</span>.new(
+  sentinels: [
+    <span class="t">URI</span>.parse(<span class="s">&quot;redis://s1:26379&quot;</span>),
+    <span class="t">URI</span>.parse(<span class="s">&quot;redis://s2:26380&quot;</span>),
+  ],
+  master_name: <span class="s">&quot;mymaster&quot;</span>,
+  master_uri: <span class="t">URI</span>.parse(<span class="s">&quot;redis://:master-pass@ignored/2&quot;</span>),
+)
+
+redis.set <span class="s">&quot;foo&quot;</span>, <span class="s">&quot;bar&quot;</span>
+redis.get <span class="s">&quot;foo&quot;</span> <span class="c"># =&gt; &quot;bar&quot;</span></code></pre>
+<p>A command already in flight when the master dies isn't retried automatically — wrap idempotent calls in <code>redis.with_retry { ... }</code> to have them retried against the newly discovered master.</p>
 <h2><a id="development" class="anchor" href="#development">
   <svg class="octicon-link" aria-hidden="true">
     <use href="#octicon-link"/>

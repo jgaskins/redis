@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Crystal Docs 1.18.2">
-<meta name="crystal_docs.project_version" content="0.16.0">
+<meta name="crystal_docs.project_version" content="0.17.0">
 <meta name="crystal_docs.project_name" content="redis">
 
 
@@ -14,7 +14,7 @@
 <script type="text/javascript" src="../../js/doc.js"></script>
 
   <meta name="repository-name" content="redis">
-  <title>Redis::Commands::SortedSet - redis 0.16.0</title>
+  <title>Redis::Commands::SortedSet - redis 0.17.0</title>
   <script type="text/javascript">
     CrystalDocs.base_path = "../../";
   </script>
@@ -45,7 +45,7 @@
       </h1>
 
       <span class="project-version">
-        0.16.0
+        0.17.0
       </span>
     </div>
   </div>
@@ -181,6 +181,16 @@
       <a href="../../Redis/Commands/SortedSet.html">SortedSet</a>
       
         <ul>
+  
+  <li class=" " data-id="redis/Redis/Commands/SortedSet/ZINTERAggregate" data-name="redis::commands::sortedset::zinteraggregate">
+      <a href="../../Redis/Commands/SortedSet/ZINTERAggregate.html">ZINTERAggregate</a>
+      
+    </li>
+  
+  <li class=" " data-id="redis/Redis/Commands/SortedSet/ZMPOPSide" data-name="redis::commands::sortedset::zmpopside">
+      <a href="../../Redis/Commands/SortedSet/ZMPOPSide.html">ZMPOPSide</a>
+      
+    </li>
   
   <li class=" " data-id="redis/Redis/Commands/SortedSet/ZRangeOrder" data-name="redis::commands::sortedset::zrangeorder">
       <a href="../../Redis/Commands/SortedSet/ZRangeOrder.html">ZRangeOrder</a>
@@ -479,6 +489,26 @@
   
 </ul>
 
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class="parent " data-id="redis/Redis/SentinelClient" data-name="redis::sentinelclient">
+      <a href="../../Redis/SentinelClient.html">SentinelClient</a>
+      
+        <ul>
+  
+  <li class=" " data-id="redis/Redis/SentinelClient/MasterChange" data-name="redis::sentinelclient::masterchange">
+      <a href="../../Redis/SentinelClient/MasterChange.html">MasterChange</a>
+      
+    </li>
+  
+  <li class=" " data-id="redis/Redis/SentinelClient/SentinelInfo" data-name="redis::sentinelclient::sentinelinfo">
+      <a href="../../Redis/SentinelClient/SentinelInfo.html">SentinelInfo</a>
       
     </li>
   
@@ -865,7 +895,7 @@
   </h2>
   
     
-      <a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/sorted_set.cr#L1" target="_blank">
+      <a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L1" target="_blank">
         commands/sorted_set.cr
       </a>
     
@@ -894,97 +924,296 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
+        <a href="#bzmpop%28timeout%3ATime%3A%3ASpan%7CString%7CInt%2Ckeys%3AEnumerable%28String%29%2Cside%3AZMPOPSide%2Ccount%3AString%7CInt%7CNil%3Dnil%29-instance-method" class="signature"><strong>#bzmpop</strong>(timeout : Time::Span | String | Int, keys : Enumerable(String), side : ZMPOPSide, count : String | Int | Nil = <span class="n">nil</span>)</a>
+        
+          <div class="summary"><p>Blocking version of <code><a href="../../Redis/Commands/SortedSet.html#zmpop%28keys%3AEnumerable%28String%29%2Cside%3AZMPOPSide%2Ccount%3AString%7CInt%7CNil%3Dnil%29-instance-method">#zmpop</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#bzpopmax%28keys%3AEnumerable%28String%29%2Ctimeout%3ATime%3A%3ASpan%7CString%7CInt%29-instance-method" class="signature"><strong>#bzpopmax</strong>(keys : Enumerable(String), timeout : Time::Span | String | Int)</a>
+        
+          <div class="summary"><p>Blocking version of <code><a href="../../Redis/Commands/SortedSet.html#zpopmax%28key%3AString%2C%2A%2Ccount%3AString%7CInt%7CNil%3Dnil%29-instance-method">#zpopmax</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#bzpopmin%28keys%3AEnumerable%28String%29%2Ctimeout%3ATime%3A%3ASpan%7CString%7CInt%29-instance-method" class="signature"><strong>#bzpopmin</strong>(keys : Enumerable(String), timeout : Time::Span | String | Int)</a>
+        
+          <div class="summary"><p>Blocking version of <code><a href="../../Redis/Commands/SortedSet.html#zpopmin%28key%3AString%2C%2A%2Ccount%3AString%7CInt%7CNil%3Dnil%29-instance-method">#zpopmin</a></code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#zadd%28key%3AString%2Cscore%3AString%7CInt64%7CFloat64%2Cvalue%3AString%2C%2A%2Cnx%3Dfalse%2Cxx%3Dfalse%2Cgt%3Dfalse%2Clt%3Dfalse%2Cch%3Dfalse%2Cincr%3Dfalse%29-instance-method" class="signature"><strong>#zadd</strong>(key : String, score : String | Int64 | Float64, value : String, *, nx = <span class="n">false</span>, xx = <span class="n">false</span>, gt = <span class="n">false</span>, lt = <span class="n">false</span>, ch = <span class="n">false</span>, incr = <span class="n">false</span>)</a>
+        
+          <div class="summary"><p>Add <code>value</code> with the given <code>score</code> to the sorted set stored at <code>key</code>, returning the number of members added.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#zadd%28key%3AString%2Cvalues%3AEnumerable%28String%29%2C%2A%2Cnx%3Dfalse%2Cxx%3Dfalse%2Cgt%3Dfalse%2Clt%3Dfalse%2Cch%3Dfalse%2Cincr%3Dfalse%29-instance-method" class="signature"><strong>#zadd</strong>(key : String, values : Enumerable(String), *, nx = <span class="n">false</span>, xx = <span class="n">false</span>, gt = <span class="n">false</span>, lt = <span class="n">false</span>, ch = <span class="n">false</span>, incr = <span class="n">false</span>)</a>
         
+          <div class="summary"><p>Add one or more members to the sorted set stored at <code>key</code>, returning the number of members added.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#zadd%28key%3AString%2C%2Avalues%3AString%2Cnx%3Dfalse%2Cxx%3Dfalse%2Cgt%3Dfalse%2Clt%3Dfalse%2Cch%3Dfalse%29-instance-method" class="signature"><strong>#zadd</strong>(key : String, *values : String, nx = <span class="n">false</span>, xx = <span class="n">false</span>, gt = <span class="n">false</span>, lt = <span class="n">false</span>, ch = <span class="n">false</span>)</a>
+        
+          <div class="summary"><p>Add one or more members to the sorted set stored at <code>key</code>, returning the number of members added.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#zcard%28key%3AString%29-instance-method" class="signature"><strong>#zcard</strong>(key : String)</a>
         
+          <div class="summary"><p>Return the number of members in the sorted set stored at <code>key</code>, or <code>0</code> if <code>key</code> does not exist.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#zcount%28key%3AString%2Cmin%3AString%2Cmax%3AString%29-instance-method" class="signature"><strong>#zcount</strong>(key : String, min : String, max : String)</a>
+        
+          <div class="summary"><p>Return the number of members of the sorted set stored at <code>key</code> with scores between <code>min</code> and <code>max</code> (inclusive).</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zdiff%28keys%3AEnumerable%28String%29%2Cwithscores%3ABool%3Dfalse%29-instance-method" class="signature"><strong>#zdiff</strong>(keys : Enumerable(String), withscores : Bool = <span class="n">false</span>)</a>
+        
+          <div class="summary"><p>Return the members of the first sorted set in <code>keys</code> that are not in any of the remaining sorted sets, ordered by score.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zdiff%28%2Akeys%3AString%2Cwithscores%3ABool%3Dfalse%29-instance-method" class="signature"><strong>#zdiff</strong>(*keys : String, withscores : Bool = <span class="n">false</span>)</a>
+        
+          <div class="summary"><p>Return the members of the first sorted set in <code>keys</code> that are not in any of the remaining sorted sets, ordered by score.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zdiffstore%28destination%3AString%2Ckeys%3AEnumerable%28String%29%29-instance-method" class="signature"><strong>#zdiffstore</strong>(destination : String, keys : Enumerable(String))</a>
+        
+          <div class="summary"><p>Store the members of the first sorted set in <code>keys</code> that are not in any of the remaining sorted sets at <code>destination</code>, returning the number of members in the resulting sorted set.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zdiffstore%28destination%3AString%2C%2Akeys%3AString%29-instance-method" class="signature"><strong>#zdiffstore</strong>(destination : String, *keys : String)</a>
+        
+          <div class="summary"><p>Store the members of the first sorted set in <code>keys</code> that are not in any of the remaining sorted sets at <code>destination</code>, returning the number of members in the resulting sorted set.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zincrby%28key%3AString%2Cincrement%3AString%7CInt%2Cmember%3AString%29-instance-method" class="signature"><strong>#zincrby</strong>(key : String, increment : String | Int, member : String)</a>
+        
+          <div class="summary"><p>Increment the score of <code>member</code> in the sorted set stored at <code>key</code> by <code>increment</code>, returning the new score.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zinter%28keys%3AEnumerable%28String%29%2C%2A%2Cweights%3AEnumerable%28String%29%7CNil%3Dnil%2Caggregate%3AZINTERAggregate%7CNil%3Dnil%2Cwithscores%3ABool%3Dfalse%29-instance-method" class="signature"><strong>#zinter</strong>(keys : Enumerable(String), *, weights : Enumerable(String) | Nil = <span class="n">nil</span>, aggregate : ZINTERAggregate | Nil = <span class="n">nil</span>, withscores : Bool = <span class="n">false</span>)</a>
+        
+          <div class="summary"><p>Return the members that are in all of the sorted sets stored at <code>keys</code>, ordered by score.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zinter%28%2Akeys%3AString%29-instance-method" class="signature"><strong>#zinter</strong>(*keys : String)</a>
+        
+          <div class="summary"><p>Return the members that are in all of the sorted sets stored at <code>keys</code>, ordered by score.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zintercard%28keys%3AEnumerable%28String%29%2Climit%3AString%7CInt%7CNil%3Dnil%29-instance-method" class="signature"><strong>#zintercard</strong>(keys : Enumerable(String), limit : String | Int | Nil = <span class="n">nil</span>)</a>
+        
+          <div class="summary"><p>Return the number of members in the intersection of the sorted sets stored at <code>keys</code>, without returning the members themselves.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zintercard%28%2Akeys%3AString%29-instance-method" class="signature"><strong>#zintercard</strong>(*keys : String)</a>
+        
+          <div class="summary"><p>Return the number of members in the intersection of the sorted sets stored at <code>keys</code>, without returning the members themselves.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zinterstore%28destination%3AString%2Ckeys%3AEnumerable%28String%29%2C%2A%2Cweights%3AEnumerable%28String%29%7CNil%3Dnil%2Caggregate%3AZINTERAggregate%7CNil%3Dnil%29-instance-method" class="signature"><strong>#zinterstore</strong>(destination : String, keys : Enumerable(String), *, weights : Enumerable(String) | Nil = <span class="n">nil</span>, aggregate : ZINTERAggregate | Nil = <span class="n">nil</span>)</a>
+        
+          <div class="summary"><p>Store the members that are in all of the sorted sets stored at <code>keys</code> at <code>destination</code>, returning the number of members in the resulting sorted set.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zinterstore%28destination%3AString%2C%2Akeys%3AString%29-instance-method" class="signature"><strong>#zinterstore</strong>(destination : String, *keys : String)</a>
+        
+          <div class="summary"><p>Store the members that are in all of the sorted sets stored at <code>keys</code> at <code>destination</code>, returning the number of members in the resulting sorted set.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zlexcount%28key%3AString%2Cmin%3AString%2Cmax%3AString%29-instance-method" class="signature"><strong>#zlexcount</strong>(key : String, min : String, max : String)</a>
+        
+          <div class="summary"><p>Return the number of members of the sorted set stored at <code>key</code> between the lexicographical bounds <code>min</code> and <code>max</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zmpop%28keys%3AEnumerable%28String%29%2Cside%3AZMPOPSide%2Ccount%3AString%7CInt%7CNil%3Dnil%29-instance-method" class="signature"><strong>#zmpop</strong>(keys : Enumerable(String), side : ZMPOPSide, count : String | Int | Nil = <span class="n">nil</span>)</a>
+        
+          <div class="summary"><p>Remove and return members from the first non-empty sorted set in <code>keys</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zmscore%28key%3AString%2Cmembers%3AEnumerable%28String%29%29-instance-method" class="signature"><strong>#zmscore</strong>(key : String, members : Enumerable(String))</a>
+        
+          <div class="summary"><p>Return the scores of each of <code>members</code> in the sorted set stored at <code>key</code>, in the same order as <code>members</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zmscore%28key%3AString%2C%2Amembers%3AString%29-instance-method" class="signature"><strong>#zmscore</strong>(key : String, *members : String)</a>
+        
+          <div class="summary"><p>Return the scores of each of <code>members</code> in the sorted set stored at <code>key</code>, in the same order as <code>members</code>.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zpopmax%28key%3AString%2C%2A%2Ccount%3AString%7CInt%7CNil%3Dnil%29-instance-method" class="signature"><strong>#zpopmax</strong>(key : String, *, count : String | Int | Nil = <span class="n">nil</span>)</a>
+        
+          <div class="summary"><p>Remove and return the member with the highest score from the sorted set stored at <code>key</code>, as an <code>Array</code> containing the member followed by its score.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zpopmin%28key%3AString%2C%2A%2Ccount%3AString%7CInt%7CNil%3Dnil%29-instance-method" class="signature"><strong>#zpopmin</strong>(key : String, *, count : String | Int | Nil = <span class="n">nil</span>)</a>
+        
+          <div class="summary"><p>Remove and return the member with the lowest score from the sorted set stored at <code>key</code>, as an <code>Array</code> containing the member followed by its score.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zrandmember%28key%3AString%2C%2A%2Ccount%3AString%7CInt%7CNil%3Dnil%2Cwithscores%3ABool%3Dfalse%29-instance-method" class="signature"><strong>#zrandmember</strong>(key : String, *, count : String | Int | Nil = <span class="n">nil</span>, withscores : Bool = <span class="n">false</span>)</a>
+        
+          <div class="summary"><p>Return one or more random members from the sorted set stored at <code>key</code>.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#zrange%28key%3AString%2Cstart%3AString%7CInt64%2Cstop%3AString%7CInt64%2Cbyorder%3AZRangeOrder%7CNil%3Dnil%2Crev%3ABool%7CNil%3Dnil%2Climit%3ATuple%28String%7CInt%2CString%7CInt%29%7CNil%3Dnil%2Cwith_scores%3ABool%3Dfalse%29-instance-method" class="signature"><strong>#zrange</strong>(key : String, start : String | Int64, stop : String | Int64, by order : ZRangeOrder | Nil = <span class="n">nil</span>, rev : Bool | Nil = <span class="n">nil</span>, limit : Tuple(String | Int, String | Int) | Nil = <span class="n">nil</span>, with_scores : Bool = <span class="n">false</span>)</a>
         
+          <div class="summary"><p>Return the members of the sorted set stored at <code>key</code> between <code>start</code> and <code>stop</code> (inclusive).</p></div>
+        
       </li>
     
       <li class="entry-summary">
-        <a href="#zrangebyscore%28key%3AString%2Cmin%3AString%7CFloat64%2Cmax%3AString%7CFloat64%2Cwith_scores%3Dfalse%2Climit%3AEnumerable%28String%29%7CNil%3Dnil%29-instance-method" class="signature"><strong>#zrangebyscore</strong>(key : String, min : String | Float64, max : String | Float64, with_scores = <span class="n">false</span>, limit : Enumerable(String) | Nil = <span class="n">nil</span>)</a>
+        <a href="#zrangebyscore%28key%3AString%2Cmin%3AString%7CFloat64%2Cmax%3AString%7CFloat64%2Cwith_scores%3Dfalse%2Climit%3ATuple%28String%7CInt%2CString%7CInt%29%7CNil%3Dnil%29-instance-method" class="signature"><strong>#zrangebyscore</strong>(key : String, min : String | Float64, max : String | Float64, with_scores = <span class="n">false</span>, limit : Tuple(String | Int, String | Int) | Nil = <span class="n">nil</span>)</a>
+        
+          <div class="summary"><p>Return the members of the sorted set stored at <code>key</code> with scores between <code>min</code> and <code>max</code> (inclusive), ordered from lowest to highest score.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zrangestore%28destination%3AString%2Csource%3AString%2Cmin%3AString%2Cmax%3AString%2Cbyorder%3AZRangeOrder%7CNil%3Dnil%2Crev%3ABool%7CNil%3Dnil%2Climit%3ATuple%28String%7CInt%2CString%7CInt%29%7CNil%3Dnil%29-instance-method" class="signature"><strong>#zrangestore</strong>(destination : String, source : String, min : String, max : String, by order : ZRangeOrder | Nil = <span class="n">nil</span>, rev : Bool | Nil = <span class="n">nil</span>, limit : Tuple(String | Int, String | Int) | Nil = <span class="n">nil</span>)</a>
+        
+          <div class="summary"><p>Store the members of the sorted set at <code>source</code> between <code>min</code> and <code>max</code> into the sorted set at <code>destination</code>, returning the number of members in the resulting sorted set.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zrank%28key%3AString%2Cmember%3AString%2C%2A%2Cwithscore%3ABool%3Dfalse%29-instance-method" class="signature"><strong>#zrank</strong>(key : String, member : String, *, withscore : Bool = <span class="n">false</span>)</a>
+        
+          <div class="summary"><p>Return the 0-based rank of <code>member</code> in the sorted set stored at <code>key</code>, with members ordered from lowest to highest score.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#zrem%28key%3AString%2Cvalue%3AString%29-instance-method" class="signature"><strong>#zrem</strong>(key : String, value : String)</a>
         
+          <div class="summary"><p>Remove <code>value</code> from the sorted set stored at <code>key</code>, returning <code>1</code> if it was removed or <code>0</code> if it was not a member.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#zrem%28key%3AString%2Cvalues%3AEnumerable%28String%29%29-instance-method" class="signature"><strong>#zrem</strong>(key : String, values : Enumerable(String))</a>
+        
+          <div class="summary"><p>Remove one or more <code>values</code> from the sorted set stored at <code>key</code>, returning the number of members removed.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#zrem%28key%3AString%2C%2Avalues%3AString%29-instance-method" class="signature"><strong>#zrem</strong>(key : String, *values : String)</a>
         
+          <div class="summary"><p>Remove one or more <code>values</code> from the sorted set stored at <code>key</code>, returning the number of members removed.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#zremrangebylex%28key%3AString%2Cmin%3AString%2Cmax%3AString%29-instance-method" class="signature"><strong>#zremrangebylex</strong>(key : String, min : String, max : String)</a>
+        
+          <div class="summary"><p>Remove all members of the sorted set stored at <code>key</code> between the lexicographical bounds <code>min</code> and <code>max</code>, returning the number of members removed.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#zremrangebylex%28key%3AString%2Crange%3ARange%29-instance-method" class="signature"><strong>#zremrangebylex</strong>(key : String, range : Range)</a>
         
+          <div class="summary"><p>Remove all members of the sorted set stored at <code>key</code> that fall within the lexicographical <code>range</code>, returning the number of members removed.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#zremrangebyrank%28key%3AString%2Cstart%3AInt64%7CString%2Cstop%3AInt64%7CString%29-instance-method" class="signature"><strong>#zremrangebyrank</strong>(key : String, start : Int64 | String, stop : Int64 | String)</a>
+        
+          <div class="summary"><p>Remove all members of the sorted set stored at <code>key</code> with 0-based ranks between <code>start</code> and <code>stop</code> (inclusive), ordered from lowest to highest score, returning the number of members removed.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#zremrangebyrank%28key%3AString%2Crange%3ARange%29-instance-method" class="signature"><strong>#zremrangebyrank</strong>(key : String, range : Range)</a>
         
+          <div class="summary"><p>Remove all members of the sorted set stored at <code>key</code> whose 0-based rank (ordered from lowest to highest score) falls within <code>range</code>, returning the number of members removed.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#zremrangebyscore%28key%3AString%2Cmin%3AString%7CFloat64%2Cmax%3AString%7CFloat64%29-instance-method" class="signature"><strong>#zremrangebyscore</strong>(key : String, min : String | Float64, max : String | Float64)</a>
+        
+          <div class="summary"><p>Remove all members of the sorted set stored at <code>key</code> with scores between <code>min</code> and <code>max</code> (inclusive), returning the number of members removed.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#zremrangebyscore%28key%3AString%2Crange%3ARange%29-instance-method" class="signature"><strong>#zremrangebyscore</strong>(key : String, range : Range)</a>
         
+          <div class="summary"><p>Remove all members of the sorted set stored at <code>key</code> with scores within <code>range</code>, returning the number of members removed.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#zrevrange%28key%3AString%2Cstarting%3AString%7CInt64%2Cending%3AString%7CInt64%2Cwith_scores%3ABool%3Dfalse%29-instance-method" class="signature"><strong>#zrevrange</strong>(key : String, starting : String | Int64, ending : String | Int64, with_scores : Bool = <span class="n">false</span>)</a>
+        
+          <div class="summary"><p>Return the members of the sorted set stored at <code>key</code> with ranks between <code>starting</code> and <code>ending</code> (inclusive), ordered from highest to lowest score.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#zscan%28key%3AString%2Ccursor%3AString%2Cmatchpattern%3AString%7CNil%3Dnil%2Ccount%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#zscan</strong>(key : String, cursor : String, match pattern : String | Nil = <span class="n">nil</span>, count : String | Nil = <span class="n">nil</span>)</a>
         
+          <div class="summary"><p>Incrementally iterate over the members of the sorted set stored at <code>key</code>, starting at <code>cursor</code> (use <code>&quot;0&quot;</code> to begin).</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#zscore%28key%3AString%2Cvalue%3AString%29-instance-method" class="signature"><strong>#zscore</strong>(key : String, value : String)</a>
+        
+          <div class="summary"><p>Return the score of <code>value</code> in the sorted set stored at <code>key</code>, or <code>nil</code> if <code>value</code> is not a member or <code>key</code> does not exist.</p></div>
         
       </li>
     
@@ -1012,6 +1241,94 @@
     Instance Method Detail
   </h2>
   
+    <div class="entry-detail" id="bzmpop(timeout:Time::Span|String|Int,keys:Enumerable(String),side:ZMPOPSide,count:String|Int|Nil=nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>bzmpop</strong>(timeout : Time::Span | String | Int, keys : Enumerable(String), side : <a href="../../Redis/Commands/SortedSet/ZMPOPSide.html">ZMPOPSide</a>, count : String | Int | Nil = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#bzmpop%28timeout%3ATime%3A%3ASpan%7CString%7CInt%2Ckeys%3AEnumerable%28String%29%2Cside%3AZMPOPSide%2Ccount%3AString%7CInt%7CNil%3Dnil%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Blocking version of <code><a href="../../Redis/Commands/SortedSet.html#zmpop%28keys%3AEnumerable%28String%29%2Cside%3AZMPOPSide%2Ccount%3AString%7CInt%7CNil%3Dnil%29-instance-method">#zmpop</a></code>. Remove and return members from the first
+non-empty sorted set in <code>keys</code>, waiting up to <code>timeout</code> for one of them to
+receive members if they are all empty. A <code>timeout</code> of <code>0</code> blocks
+indefinitely. Returns <code>nil</code> if the timeout expires. Requires Redis 7.0+.</p>
+<p><span class="flag purple">NOTE</span>  A <code>Time::Span</code> timeout is truncated to whole seconds, so a span of
+less than one second becomes <code>0</code> and blocks indefinitely.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.bzmpop <span class="n">1</span>.second, <span class="s">%w[scores]</span>, <span class="n">:min</span>           <span class="c"># =&gt; [&quot;scores&quot;, [[&quot;one&quot;, &quot;1&quot;]]]</span>
+redis.bzmpop <span class="n">1</span>.second, <span class="s">%w[scores]</span>, <span class="n">:max</span>, count: <span class="n">2</span> <span class="c"># =&gt; [&quot;scores&quot;, [[&quot;three&quot;, &quot;3&quot;], [&quot;two&quot;, &quot;2&quot;]]]</span>
+redis.bzmpop <span class="n">1</span>.second, <span class="s">%w[empty]</span>, <span class="n">:min</span>            <span class="c"># =&gt; nil (after 1 second)</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L865" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="bzpopmax(keys:Enumerable(String),timeout:Time::Span|String|Int)-instance-method">
+      <div class="signature">
+        
+        def <strong>bzpopmax</strong>(keys : Enumerable(String), timeout : Time::Span | String | Int)
+
+        <a class="method-permalink" href="#bzpopmax%28keys%3AEnumerable%28String%29%2Ctimeout%3ATime%3A%3ASpan%7CString%7CInt%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Blocking version of <code><a href="../../Redis/Commands/SortedSet.html#zpopmax%28key%3AString%2C%2A%2Ccount%3AString%7CInt%7CNil%3Dnil%29-instance-method">#zpopmax</a></code>. Remove and return the highest-scored member
+from the first non-empty sorted set in <code>keys</code>, waiting up to <code>timeout</code> for
+one of them to receive members if they are all empty. A <code>timeout</code> of <code>0</code>
+blocks indefinitely. Returns an <code>Array</code> containing the key, the member, and
+its score, or <code>nil</code> if the timeout expires.</p>
+<p><span class="flag purple">NOTE</span>  A <code>Time::Span</code> timeout is truncated to whole seconds, so a span of
+less than one second becomes <code>0</code> and blocks indefinitely.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>
+redis.bzpopmax <span class="s">%w[empty scores]</span>, <span class="n">1</span>.second <span class="c"># =&gt; [&quot;scores&quot;, &quot;two&quot;, &quot;2&quot;]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L923" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="bzpopmin(keys:Enumerable(String),timeout:Time::Span|String|Int)-instance-method">
+      <div class="signature">
+        
+        def <strong>bzpopmin</strong>(keys : Enumerable(String), timeout : Time::Span | String | Int)
+
+        <a class="method-permalink" href="#bzpopmin%28keys%3AEnumerable%28String%29%2Ctimeout%3ATime%3A%3ASpan%7CString%7CInt%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Blocking version of <code><a href="../../Redis/Commands/SortedSet.html#zpopmin%28key%3AString%2C%2A%2Ccount%3AString%7CInt%7CNil%3Dnil%29-instance-method">#zpopmin</a></code>. Remove and return the lowest-scored member
+from the first non-empty sorted set in <code>keys</code>, waiting up to <code>timeout</code> for
+one of them to receive members if they are all empty. A <code>timeout</code> of <code>0</code>
+blocks indefinitely. Returns an <code>Array</code> containing the key, the member, and
+its score, or <code>nil</code> if the timeout expires.</p>
+<p><span class="flag purple">NOTE</span>  A <code>Time::Span</code> timeout is truncated to whole seconds, so a span of
+less than one second becomes <code>0</code> and blocks indefinitely.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>
+redis.bzpopmin <span class="s">%w[empty scores]</span>, <span class="n">1</span>.second <span class="c"># =&gt; [&quot;scores&quot;, &quot;one&quot;, &quot;1&quot;]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L948" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
     <div class="entry-detail" id="zadd(key:String,score:String|Int64|Float64,value:String,*,nx=false,xx=false,gt=false,lt=false,ch=false,incr=false)-instance-method">
       <div class="signature">
         
@@ -1020,10 +1337,32 @@
         <a class="method-permalink" href="#zadd%28key%3AString%2Cscore%3AString%7CInt64%7CFloat64%2Cvalue%3AString%2C%2A%2Cnx%3Dfalse%2Cxx%3Dfalse%2Cgt%3Dfalse%2Clt%3Dfalse%2Cch%3Dfalse%2Cincr%3Dfalse%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Add <code>value</code> with the given <code>score</code> to the sorted set stored at <code>key</code>,
+returning the number of members added. If <code>value</code> is already a member, its
+score is updated and it is not counted.</p>
+<p>Setting the following options to <code>true</code> will have the corresponding effect
+on the command:</p>
+<ul>
+<li><code>nx</code> will only add new members, never updating existing ones; mutually exclusive with <code>xx</code>, <code>gt</code>, and <code>lt</code></li>
+<li><code>xx</code> will only update existing members, never adding new ones; mutually exclusive with <code>nx</code></li>
+<li><code>gt</code> will only update existing members if the new score is <em>greater</em> than the current score</li>
+<li><code>lt</code> will only update existing members if the new score is <em>less</em> than the current score</li>
+<li><code>ch</code> alters the return value to represent the number of members <em>changed</em> (added or updated) rather than only those <em>added</em></li>
+<li><code>incr</code> increments the member's score by <code>score</code> instead of setting it, like <code><a href="../../Redis/Commands/SortedSet.html#zincrby%28key%3AString%2Cincrement%3AString%7CInt%2Cmember%3AString%29-instance-method">#zincrby</a></code>, and returns the new score (or <code>nil</code> if the operation was aborted by another option)</li>
+</ul>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>                     <span class="c"># =&gt; 1</span>
+redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;one&quot;</span>                     <span class="c"># =&gt; 0</span>
+redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;one&quot;</span>, ch: <span class="n">true</span>           <span class="c"># =&gt; 1</span>
+redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="n">1.5</span>, <span class="s">&quot;one&quot;</span>, incr: <span class="n">true</span>         <span class="c"># =&gt; &quot;4.5&quot;</span>
+redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, gt: <span class="n">true</span>, ch: <span class="n">true</span> <span class="c"># =&gt; 0</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/sorted_set.cr#L136" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L354" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1036,10 +1375,28 @@
         <a class="method-permalink" href="#zadd%28key%3AString%2Cvalues%3AEnumerable%28String%29%2C%2A%2Cnx%3Dfalse%2Cxx%3Dfalse%2Cgt%3Dfalse%2Clt%3Dfalse%2Cch%3Dfalse%2Cincr%3Dfalse%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Add one or more members to the sorted set stored at <code>key</code>, returning the
+number of members added. <code>values</code> must contain alternating score/member
+pairs. Members that already exist have their scores updated and are not
+counted. This overload is useful when the number of members is not known at
+compile time.</p>
+<p>The <code>nx</code>, <code>xx</code>, <code>gt</code>, <code>lt</code>, <code>ch</code>, and <code>incr</code> options behave the same as in
+the single-member overload of this method. Note that <code>incr</code> only supports a
+single score/member pair.</p>
+<p>Raises <code>ArgumentError</code> if <code>values</code> has an odd number of elements.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">%w[
+  1 one
+  2 two
+  3 three
+]</span> <span class="c"># =&gt; 3</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/sorted_set.cr#L179" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L428" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1052,10 +1409,22 @@
         <a class="method-permalink" href="#zadd%28key%3AString%2C%2Avalues%3AString%2Cnx%3Dfalse%2Cxx%3Dfalse%2Cgt%3Dfalse%2Clt%3Dfalse%2Cch%3Dfalse%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Add one or more members to the sorted set stored at <code>key</code>, returning the
+number of members added. <code>values</code> must be alternating score/member pairs.
+Members that already exist have their scores updated and are not counted.</p>
+<p>The <code>nx</code>, <code>xx</code>, <code>gt</code>, <code>lt</code>, and <code>ch</code> options behave the same as in the
+single-member overload of this method.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>,
+  <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>,
+  <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span> <span class="c"># =&gt; 2</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/sorted_set.cr#L159" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L389" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1068,10 +1437,18 @@
         <a class="method-permalink" href="#zcard%28key%3AString%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Return the number of members in the sorted set stored at <code>key</code>, or <code>0</code> if
+<code>key</code> does not exist.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>
+redis.zcard <span class="s">&quot;scores&quot;</span> <span class="c"># =&gt; 2</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/sorted_set.cr#L2" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L9" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1084,10 +1461,519 @@
         <a class="method-permalink" href="#zcount%28key%3AString%2Cmin%3AString%2Cmax%3AString%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Return the number of members of the sorted set stored at <code>key</code> with scores
+between <code>min</code> and <code>max</code> (inclusive). Prefix a score with <code>(</code> to make it
+exclusive, or use <code>&quot;-inf&quot;</code> and <code>&quot;+inf&quot;</code> for unbounded ranges.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zcount <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;-inf&quot;</span>, <span class="s">&quot;+inf&quot;</span> <span class="c"># =&gt; 3</span>
+redis.zcount <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;(1&quot;</span>, <span class="s">&quot;3&quot;</span>      <span class="c"># =&gt; 2</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/sorted_set.cr#L224" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L504" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zdiff(keys:Enumerable(String),withscores:Bool=false)-instance-method">
+      <div class="signature">
+        
+        def <strong>zdiff</strong>(keys : Enumerable(String), withscores : Bool = <span class="n">false</span>)
+
+        <a class="method-permalink" href="#zdiff%28keys%3AEnumerable%28String%29%2Cwithscores%3ABool%3Dfalse%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return the members of the first sorted set in <code>keys</code> that are not in any of
+the remaining sorted sets, ordered by score. If <code>withscores</code> is <code>true</code>, each
+member is followed by its score in the returned <code>Array</code>. Requires Redis
+6.2+.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;a&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zadd <span class="s">&quot;b&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>
+redis.zdiff <span class="s">%w[a b]</span> <span class="c"># =&gt; [&quot;three&quot;]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L592" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zdiff(*keys:String,withscores:Bool=false)-instance-method">
+      <div class="signature">
+        
+        def <strong>zdiff</strong>(*keys : String, withscores : Bool = <span class="n">false</span>)
+
+        <a class="method-permalink" href="#zdiff%28%2Akeys%3AString%2Cwithscores%3ABool%3Dfalse%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return the members of the first sorted set in <code>keys</code> that are not in any of
+the remaining sorted sets, ordered by score. If <code>withscores</code> is <code>true</code>, each
+member is followed by its score in the returned <code>Array</code>. Requires Redis
+6.2+.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;a&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zadd <span class="s">&quot;b&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>
+redis.zdiff <span class="s">&quot;a&quot;</span>, <span class="s">&quot;b&quot;</span>                   <span class="c"># =&gt; [&quot;three&quot;]</span>
+redis.zdiff <span class="s">&quot;a&quot;</span>, <span class="s">&quot;b&quot;</span>, withscores: <span class="n">true</span> <span class="c"># =&gt; [&quot;three&quot;, &quot;3&quot;]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L575" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zdiffstore(destination:String,keys:Enumerable(String))-instance-method">
+      <div class="signature">
+        
+        def <strong>zdiffstore</strong>(destination : String, keys : Enumerable(String))
+
+        <a class="method-permalink" href="#zdiffstore%28destination%3AString%2Ckeys%3AEnumerable%28String%29%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Store the members of the first sorted set in <code>keys</code> that are not in any of
+the remaining sorted sets at <code>destination</code>, returning the number of members
+in the resulting sorted set. If <code>destination</code> already exists, it is
+overwritten. Requires Redis 6.2+.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;a&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zadd <span class="s">&quot;b&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>
+redis.zdiffstore <span class="s">&quot;a-minus-b&quot;</span>, <span class="s">%w[a b]</span> <span class="c"># =&gt; 1</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L625" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zdiffstore(destination:String,*keys:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>zdiffstore</strong>(destination : String, *keys : String)
+
+        <a class="method-permalink" href="#zdiffstore%28destination%3AString%2C%2Akeys%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Store the members of the first sorted set in <code>keys</code> that are not in any of
+the remaining sorted sets at <code>destination</code>, returning the number of members
+in the resulting sorted set. If <code>destination</code> already exists, it is
+overwritten. Requires Redis 6.2+.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;a&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zadd <span class="s">&quot;b&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>
+redis.zdiffstore <span class="s">&quot;a-minus-b&quot;</span>, <span class="s">&quot;a&quot;</span>, <span class="s">&quot;b&quot;</span> <span class="c"># =&gt; 1</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L611" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zincrby(key:String,increment:String|Int,member:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>zincrby</strong>(key : String, increment : String | Int, member : String)
+
+        <a class="method-permalink" href="#zincrby%28key%3AString%2Cincrement%3AString%7CInt%2Cmember%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Increment the score of <code>member</code> in the sorted set stored at <code>key</code> by
+<code>increment</code>, returning the new score. If <code>member</code> is not in the sorted set,
+it is added with <code>increment</code> as its score. A negative <code>increment</code> decrements
+the score.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>
+redis.zincrby <span class="s">&quot;scores&quot;</span>, <span class="n">2</span>, <span class="s">&quot;one&quot;</span>  <span class="c"># =&gt; &quot;3&quot;</span>
+redis.zincrby <span class="s">&quot;scores&quot;</span>, <span class="n">-1</span>, <span class="s">&quot;one&quot;</span> <span class="c"># =&gt; &quot;2&quot;</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L548" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zinter(keys:Enumerable(String),*,weights:Enumerable(String)|Nil=nil,aggregate:ZINTERAggregate|Nil=nil,withscores:Bool=false)-instance-method">
+      <div class="signature">
+        
+        def <strong>zinter</strong>(keys : Enumerable(String), *, weights : Enumerable(String) | Nil = <span class="n">nil</span>, aggregate : <a href="../../Redis/Commands/SortedSet/ZINTERAggregate.html">ZINTERAggregate</a> | Nil = <span class="n">nil</span>, withscores : Bool = <span class="n">false</span>)
+
+        <a class="method-permalink" href="#zinter%28keys%3AEnumerable%28String%29%2C%2A%2Cweights%3AEnumerable%28String%29%7CNil%3Dnil%2Caggregate%3AZINTERAggregate%7CNil%3Dnil%2Cwithscores%3ABool%3Dfalse%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return the members that are in all of the sorted sets stored at <code>keys</code>,
+ordered by score. Requires Redis 6.2+.</p>
+<ul>
+<li><code>weights</code> is a multiplication factor for each sorted set's scores, in the same order as <code>keys</code>, applied before aggregation</li>
+<li><code>aggregate</code> specifies how to combine a member's scores across the sorted sets; defaults to <code>SUM</code></li>
+<li><code>withscores</code> causes each member to be followed by its aggregated score in the returned <code>Array</code></li>
+</ul>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;a&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>
+redis.zadd <span class="s">&quot;b&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>
+redis.zinter <span class="s">%w[a b]</span>, weights: <span class="s">%w[1 3]</span>, withscores: <span class="n">true</span>
+<span class="c"># =&gt; [&quot;one&quot;, &quot;4&quot;, &quot;two&quot;, &quot;8&quot;]</span>
+redis.zinter <span class="s">%w[a b]</span>, aggregate: <span class="n">:max</span>, withscores: <span class="n">true</span>
+<span class="c"># =&gt; [&quot;one&quot;, &quot;1&quot;, &quot;two&quot;, &quot;2&quot;]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L662" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zinter(*keys:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>zinter</strong>(*keys : String)
+
+        <a class="method-permalink" href="#zinter%28%2Akeys%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return the members that are in all of the sorted sets stored at <code>keys</code>,
+ordered by score. Each member's score in the result is the sum of its scores
+across all of the sorted sets. Requires Redis 6.2+.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;a&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>
+redis.zadd <span class="s">&quot;b&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zinter <span class="s">&quot;a&quot;</span>, <span class="s">&quot;b&quot;</span> <span class="c"># =&gt; [&quot;one&quot;]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L642" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zintercard(keys:Enumerable(String),limit:String|Int|Nil=nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>zintercard</strong>(keys : Enumerable(String), limit : String | Int | Nil = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#zintercard%28keys%3AEnumerable%28String%29%2Climit%3AString%7CInt%7CNil%3Dnil%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return the number of members in the intersection of the sorted sets stored
+at <code>keys</code>, without returning the members themselves. If <code>limit</code> is passed,
+Redis stops counting once the cardinality reaches <code>limit</code>, which can be much
+faster for large sets. Requires Redis 7.0+.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;a&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zadd <span class="s">&quot;b&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zintercard <span class="s">%w[a b]</span>           <span class="c"># =&gt; 3</span>
+redis.zintercard <span class="s">%w[a b]</span>, limit: <span class="n">2</span> <span class="c"># =&gt; 2</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L747" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zintercard(*keys:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>zintercard</strong>(*keys : String)
+
+        <a class="method-permalink" href="#zintercard%28%2Akeys%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return the number of members in the intersection of the sorted sets stored
+at <code>keys</code>, without returning the members themselves. Requires Redis 7.0+.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;a&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zadd <span class="s">&quot;b&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>
+redis.zintercard <span class="s">&quot;a&quot;</span>, <span class="s">&quot;b&quot;</span> <span class="c"># =&gt; 2</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L732" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zinterstore(destination:String,keys:Enumerable(String),*,weights:Enumerable(String)|Nil=nil,aggregate:ZINTERAggregate|Nil=nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>zinterstore</strong>(destination : String, keys : Enumerable(String), *, weights : Enumerable(String) | Nil = <span class="n">nil</span>, aggregate : <a href="../../Redis/Commands/SortedSet/ZINTERAggregate.html">ZINTERAggregate</a> | Nil = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#zinterstore%28destination%3AString%2Ckeys%3AEnumerable%28String%29%2C%2A%2Cweights%3AEnumerable%28String%29%7CNil%3Dnil%2Caggregate%3AZINTERAggregate%7CNil%3Dnil%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Store the members that are in all of the sorted sets stored at <code>keys</code> at
+<code>destination</code>, returning the number of members in the resulting sorted set.
+If <code>destination</code> already exists, it is overwritten.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;a&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>
+redis.zadd <span class="s">&quot;b&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zinterstore <span class="s">&quot;a-and-b&quot;</span>, <span class="s">%w[a b]</span> <span class="c"># =&gt; 1</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L705" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zinterstore(destination:String,*keys:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>zinterstore</strong>(destination : String, *keys : String)
+
+        <a class="method-permalink" href="#zinterstore%28destination%3AString%2C%2Akeys%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Store the members that are in all of the sorted sets stored at <code>keys</code> at
+<code>destination</code>, returning the number of members in the resulting sorted set.
+Each member's score is the sum of its scores across all of the sorted sets.
+If <code>destination</code> already exists, it is overwritten.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;a&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>
+redis.zadd <span class="s">&quot;b&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zinterstore <span class="s">&quot;a-and-b&quot;</span>, <span class="s">&quot;a&quot;</span>, <span class="s">&quot;b&quot;</span> <span class="c"># =&gt; 1</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L692" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zlexcount(key:String,min:String,max:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>zlexcount</strong>(key : String, min : String, max : String)
+
+        <a class="method-permalink" href="#zlexcount%28key%3AString%2Cmin%3AString%2Cmax%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return the number of members of the sorted set stored at <code>key</code> between the
+lexicographical bounds <code>min</code> and <code>max</code>. Both bounds must be prefixed with
+<code>[</code> (inclusive) or <code>(</code> (exclusive), or be <code>&quot;-&quot;</code> or <code>&quot;+&quot;</code> for unbounded
+ranges.</p>
+<p>This is only meaningful when all members share the same score.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;letters&quot;</span>, <span class="s">&quot;0&quot;</span>, <span class="s">&quot;a&quot;</span>, <span class="s">&quot;0&quot;</span>, <span class="s">&quot;b&quot;</span>, <span class="s">&quot;0&quot;</span>, <span class="s">&quot;c&quot;</span>, <span class="s">&quot;0&quot;</span>, <span class="s">&quot;d&quot;</span>
+redis.zlexcount <span class="s">&quot;letters&quot;</span>, <span class="s">&quot;[b&quot;</span>, <span class="s">&quot;[d&quot;</span> <span class="c"># =&gt; 3</span>
+redis.zlexcount <span class="s">&quot;letters&quot;</span>, <span class="s">&quot;(b&quot;</span>, <span class="s">&quot;(d&quot;</span> <span class="c"># =&gt; 1</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L783" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zmpop(keys:Enumerable(String),side:ZMPOPSide,count:String|Int|Nil=nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>zmpop</strong>(keys : Enumerable(String), side : <a href="../../Redis/Commands/SortedSet/ZMPOPSide.html">ZMPOPSide</a>, count : String | Int | Nil = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#zmpop%28keys%3AEnumerable%28String%29%2Cside%3AZMPOPSide%2Ccount%3AString%7CInt%7CNil%3Dnil%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Remove and return members from the first non-empty sorted set in <code>keys</code>.
+<code>side</code> determines whether the lowest- or highest-scored members are popped,
+and <code>count</code> is the maximum number of members to pop (defaults to <code>1</code>).
+Returns an <code>Array</code> containing the key that was popped from followed by an
+<code>Array</code> of member/score pairs, or <code>nil</code> if all of the sorted sets are empty.
+Requires Redis 7.0+.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zmpop <span class="s">%w[empty scores]</span>, <span class="n">:min</span>           <span class="c"># =&gt; [&quot;scores&quot;, [[&quot;one&quot;, &quot;1&quot;]]]</span>
+redis.zmpop <span class="s">%w[empty scores]</span>, <span class="n">:max</span>, count: <span class="n">2</span> <span class="c"># =&gt; [&quot;scores&quot;, [[&quot;three&quot;, &quot;3&quot;], [&quot;two&quot;, &quot;2&quot;]]]</span>
+redis.zmpop <span class="s">%w[empty]</span>, <span class="n">:min</span>                  <span class="c"># =&gt; nil</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L891" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zmscore(key:String,members:Enumerable(String))-instance-method">
+      <div class="signature">
+        
+        def <strong>zmscore</strong>(key : String, members : Enumerable(String))
+
+        <a class="method-permalink" href="#zmscore%28key%3AString%2Cmembers%3AEnumerable%28String%29%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return the scores of each of <code>members</code> in the sorted set stored at <code>key</code>,
+in the same order as <code>members</code>. Members that are not in the sorted set have
+a <code>nil</code> score. Requires Redis 6.2+.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>
+redis.zmscore <span class="s">&quot;scores&quot;</span>, <span class="s">%w[one two three]</span> <span class="c"># =&gt; [&quot;1&quot;, &quot;2&quot;, nil]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L807" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zmscore(key:String,*members:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>zmscore</strong>(key : String, *members : String)
+
+        <a class="method-permalink" href="#zmscore%28key%3AString%2C%2Amembers%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return the scores of each of <code>members</code> in the sorted set stored at <code>key</code>,
+in the same order as <code>members</code>. Members that are not in the sorted set have
+a <code>nil</code> score. Requires Redis 6.2+.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>
+redis.zmscore <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;three&quot;</span> <span class="c"># =&gt; [&quot;1&quot;, &quot;2&quot;, nil]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L795" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zpopmax(key:String,*,count:String|Int|Nil=nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>zpopmax</strong>(key : String, *, count : String | Int | Nil = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#zpopmax%28key%3AString%2C%2A%2Ccount%3AString%7CInt%7CNil%3Dnil%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Remove and return the member with the highest score from the sorted set
+stored at <code>key</code>, as an <code>Array</code> containing the member followed by its score.
+If <code>count</code> is passed, removes and returns up to <code>count</code> members, from
+highest to lowest score, each followed by its score. Returns an empty
+<code>Array</code> if <code>key</code> does not exist.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zpopmax <span class="s">&quot;scores&quot;</span>           <span class="c"># =&gt; [&quot;three&quot;, &quot;3&quot;]</span>
+redis.zpopmax <span class="s">&quot;scores&quot;</span>, count: <span class="n">2</span> <span class="c"># =&gt; [&quot;two&quot;, &quot;2&quot;, &quot;one&quot;, &quot;1&quot;]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L826" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zpopmin(key:String,*,count:String|Int|Nil=nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>zpopmin</strong>(key : String, *, count : String | Int | Nil = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#zpopmin%28key%3AString%2C%2A%2Ccount%3AString%7CInt%7CNil%3Dnil%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Remove and return the member with the lowest score from the sorted set
+stored at <code>key</code>, as an <code>Array</code> containing the member followed by its score.
+If <code>count</code> is passed, removes and returns up to <code>count</code> members, from
+lowest to highest score, each followed by its score. Returns an empty
+<code>Array</code> if <code>key</code> does not exist.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zpopmin <span class="s">&quot;scores&quot;</span>           <span class="c"># =&gt; [&quot;one&quot;, &quot;1&quot;]</span>
+redis.zpopmin <span class="s">&quot;scores&quot;</span>, count: <span class="n">2</span> <span class="c"># =&gt; [&quot;two&quot;, &quot;2&quot;, &quot;three&quot;, &quot;3&quot;]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L844" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zrandmember(key:String,*,count:String|Int|Nil=nil,withscores:Bool=false)-instance-method">
+      <div class="signature">
+        
+        def <strong>zrandmember</strong>(key : String, *, count : String | Int | Nil = <span class="n">nil</span>, withscores : Bool = <span class="n">false</span>)
+
+        <a class="method-permalink" href="#zrandmember%28key%3AString%2C%2A%2Ccount%3AString%7CInt%7CNil%3Dnil%2Cwithscores%3ABool%3Dfalse%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return one or more random members from the sorted set stored at <code>key</code>.
+Requires Redis 6.2+.</p>
+<ul>
+<li>Without <code>count</code>, returns a single member, or <code>nil</code> if <code>key</code> does not exist</li>
+<li>With a positive <code>count</code>, returns an <code>Array</code> of up to <code>count</code> <em>distinct</em> members</li>
+<li>With a negative <code>count</code>, returns an <code>Array</code> of exactly <code>count.abs</code> members, which may contain duplicates</li>
+</ul>
+<p>If <code>withscores</code> is <code>true</code>, each member is followed by its score in the
+returned <code>Array</code>. This requires that <code>count</code> also be passed.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zrandmember <span class="s">&quot;scores&quot;</span>                             <span class="c"># =&gt; &quot;two&quot;</span>
+redis.zrandmember <span class="s">&quot;scores&quot;</span>, count: <span class="n">2</span>                   <span class="c"># =&gt; [&quot;three&quot;, &quot;one&quot;]</span>
+redis.zrandmember <span class="s">&quot;scores&quot;</span>, count: <span class="n">-4</span>                  <span class="c"># =&gt; [&quot;one&quot;, &quot;one&quot;, &quot;three&quot;, &quot;two&quot;]</span>
+redis.zrandmember <span class="s">&quot;scores&quot;</span>, count: <span class="n">1</span>, withscores: <span class="n">true</span> <span class="c"># =&gt; [&quot;two&quot;, &quot;2&quot;]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L525" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1100,26 +1986,135 @@
         <a class="method-permalink" href="#zrange%28key%3AString%2Cstart%3AString%7CInt64%2Cstop%3AString%7CInt64%2Cbyorder%3AZRangeOrder%7CNil%3Dnil%2Crev%3ABool%7CNil%3Dnil%2Climit%3ATuple%28String%7CInt%2CString%7CInt%29%7CNil%3Dnil%2Cwith_scores%3ABool%3Dfalse%29-instance-method">#</a>
       </div>
       
-      <br/>
-      <div>
-        
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/sorted_set.cr#L15" target="_blank">View source</a>]
-        
-      </div>
-    </div>
-  
-    <div class="entry-detail" id="zrangebyscore(key:String,min:String|Float64,max:String|Float64,with_scores=false,limit:Enumerable(String)|Nil=nil)-instance-method">
-      <div class="signature">
-        
-        def <strong>zrangebyscore</strong>(key : String, min : String | Float64, max : String | Float64, with_scores = <span class="n">false</span>, limit : Enumerable(String) | Nil = <span class="n">nil</span>)
+        <div class="doc">
+          
+          <p>Return the members of the sorted set stored at <code>key</code> between <code>start</code> and
+<code>stop</code> (inclusive). How <code>start</code> and <code>stop</code> are interpreted depends on <code>by</code>:</p>
+<ul>
+<li>By default, they are 0-based ranks, where negative ranks count from the
+end (<code>-1</code> is the highest-scored member)</li>
+<li>With <code>by: :score</code>, they are scores. Prefix a score with <code>(</code> to make it
+exclusive, or use <code>&quot;-inf&quot;</code> and <code>&quot;+inf&quot;</code> for unbounded ranges.</li>
+<li>With <code>by: :lex</code>, they are lexicographical bounds, which must be prefixed
+with <code>[</code> (inclusive) or <code>(</code> (exclusive), or be <code>&quot;-&quot;</code> or <code>&quot;+&quot;</code> for
+unbounded ranges. This is only meaningful when all members share the same
+score.</li>
+</ul>
+<p>Additional options:</p>
+<ul>
+<li><code>rev</code> returns members in descending order. When combined with <code>by</code>, you
+must also swap <code>start</code> and <code>stop</code> so that <code>start</code> is the higher bound.</li>
+<li><code>limit</code> is an <code>{offset, count}</code> tuple to paginate the results; only valid
+with <code>by</code></li>
+<li><code>with_scores</code> causes each member to be followed by its score in the
+returned <code>Array</code></li>
+</ul>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zrange <span class="s">&quot;scores&quot;</span>, <span class="n">0</span>, <span class="n">-1</span>                    <span class="c"># =&gt; [&quot;one&quot;, &quot;two&quot;, &quot;three&quot;]</span>
+redis.zrange <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;(1&quot;</span>, <span class="s">&quot;+inf&quot;</span>, by: <span class="n">:score</span> <span class="c"># =&gt; [&quot;two&quot;, &quot;three&quot;]</span>
+redis.zrange <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;+inf&quot;</span>, <span class="s">&quot;-inf&quot;</span>, by: <span class="n">:score</span>, rev: <span class="n">true</span>, limit: {<span class="n">0</span>, <span class="n">1</span>}, with_scores: <span class="n">true</span>
+<span class="c"># =&gt; [&quot;three&quot;, &quot;3&quot;]</span>
 
-        <a class="method-permalink" href="#zrangebyscore%28key%3AString%2Cmin%3AString%7CFloat64%2Cmax%3AString%7CFloat64%2Cwith_scores%3Dfalse%2Climit%3AEnumerable%28String%29%7CNil%3Dnil%29-instance-method">#</a>
-      </div>
+redis.zadd <span class="s">&quot;letters&quot;</span>, <span class="s">&quot;0&quot;</span>, <span class="s">&quot;a&quot;</span>, <span class="s">&quot;0&quot;</span>, <span class="s">&quot;b&quot;</span>, <span class="s">&quot;0&quot;</span>, <span class="s">&quot;c&quot;</span>
+redis.zrange <span class="s">&quot;letters&quot;</span>, <span class="s">&quot;-&quot;</span>, <span class="s">&quot;+&quot;</span>, by: <span class="n">:lex</span>, limit: {<span class="n">0</span>, <span class="n">2</span>} <span class="c"># =&gt; [&quot;a&quot;, &quot;b&quot;]</span></code></pre>
+        </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/sorted_set.cr#L46" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L88" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zrangebyscore(key:String,min:String|Float64,max:String|Float64,with_scores=false,limit:Tuple(String|Int,String|Int)|Nil=nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>zrangebyscore</strong>(key : String, min : String | Float64, max : String | Float64, with_scores = <span class="n">false</span>, limit : Tuple(String | Int, String | Int) | Nil = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#zrangebyscore%28key%3AString%2Cmin%3AString%7CFloat64%2Cmax%3AString%7CFloat64%2Cwith_scores%3Dfalse%2Climit%3ATuple%28String%7CInt%2CString%7CInt%29%7CNil%3Dnil%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return the members of the sorted set stored at <code>key</code> with scores between
+<code>min</code> and <code>max</code> (inclusive), ordered from lowest to highest score. Prefix a
+score with <code>(</code> to make it exclusive, or use <code>&quot;-inf&quot;</code> and <code>&quot;+inf&quot;</code> for
+unbounded ranges.</p>
+<p>If <code>with_scores</code> is <code>true</code>, each member is followed by its score in the
+returned <code>Array</code>. <code>limit</code> is an <code>{offset, count}</code> pair to paginate the
+results.</p>
+<p><span class="flag purple">NOTE</span>  The <code>ZRANGEBYSCORE</code> command is deprecated as of Redis 6.2. Prefer
+<code><a href="../../Redis/Commands/SortedSet.html#zrange%28key%3AString%2Cstart%3AString%7CInt64%2Cstop%3AString%7CInt64%2Cbyorder%3AZRangeOrder%7CNil%3Dnil%2Crev%3ABool%7CNil%3Dnil%2Climit%3ATuple%28String%7CInt%2CString%7CInt%29%7CNil%3Dnil%2Cwith_scores%3ABool%3Dfalse%29-instance-method">#zrange</a></code> with <code>by: :score</code>.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zrangebyscore <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;(1&quot;</span>, <span class="s">&quot;+inf&quot;</span>                <span class="c"># =&gt; [&quot;two&quot;, &quot;three&quot;]</span>
+redis.zrangebyscore <span class="s">&quot;scores&quot;</span>, <span class="n">1.0</span>, <span class="n">2.0</span>, with_scores: <span class="n">true</span> <span class="c"># =&gt; [&quot;one&quot;, &quot;1&quot;, &quot;two&quot;, &quot;2&quot;]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L178" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zrangestore(destination:String,source:String,min:String,max:String,byorder:ZRangeOrder|Nil=nil,rev:Bool|Nil=nil,limit:Tuple(String|Int,String|Int)|Nil=nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>zrangestore</strong>(destination : String, source : String, min : String, max : String, by order : <a href="../../Redis/Commands/SortedSet/ZRangeOrder.html">ZRangeOrder</a> | Nil = <span class="n">nil</span>, rev : Bool | Nil = <span class="n">nil</span>, limit : Tuple(String | Int, String | Int) | Nil = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#zrangestore%28destination%3AString%2Csource%3AString%2Cmin%3AString%2Cmax%3AString%2Cbyorder%3AZRangeOrder%7CNil%3Dnil%2Crev%3ABool%7CNil%3Dnil%2Climit%3ATuple%28String%7CInt%2CString%7CInt%29%7CNil%3Dnil%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Store the members of the sorted set at <code>source</code> between <code>min</code> and <code>max</code> into
+the sorted set at <code>destination</code>, returning the number of members in the
+resulting sorted set. If <code>destination</code> already exists, it is overwritten.</p>
+<p>The <code>min</code>, <code>max</code>, <code>by</code>, <code>rev</code>, and <code>limit</code> arguments behave the same as
+they do for <code><a href="../../Redis/Commands/SortedSet.html#zrange%28key%3AString%2Cstart%3AString%7CInt64%2Cstop%3AString%7CInt64%2Cbyorder%3AZRangeOrder%7CNil%3Dnil%2Crev%3ABool%7CNil%3Dnil%2Climit%3ATuple%28String%7CInt%2CString%7CInt%29%7CNil%3Dnil%2Cwith_scores%3ABool%3Dfalse%29-instance-method">#zrange</a></code>. Requires Redis 6.2+.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zrangestore <span class="s">&quot;top-scores&quot;</span>, <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;-1&quot;</span> <span class="c"># =&gt; 2</span>
+redis.zrange <span class="s">&quot;top-scores&quot;</span>, <span class="n">0</span>, <span class="n">-1</span>                    <span class="c"># =&gt; [&quot;two&quot;, &quot;three&quot;]</span>
+redis.zrangestore <span class="s">&quot;low-scores&quot;</span>, <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;2&quot;</span>,
+  by: <span class="n">:score</span>,
+  limit: {<span class="n">0</span>, <span class="n">1</span>} <span class="c"># =&gt; 1</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L129" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zrank(key:String,member:String,*,withscore:Bool=false)-instance-method">
+      <div class="signature">
+        
+        def <strong>zrank</strong>(key : String, member : String, *, withscore : Bool = <span class="n">false</span>)
+
+        <a class="method-permalink" href="#zrank%28key%3AString%2Cmember%3AString%2C%2A%2Cwithscore%3ABool%3Dfalse%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return the 0-based rank of <code>member</code> in the sorted set stored at <code>key</code>, with
+members ordered from lowest to highest score. Returns <code>nil</code> if <code>member</code> is
+not in the sorted set or <code>key</code> does not exist.</p>
+<p>If <code>withscore</code> is <code>true</code>, returns a tuple of the rank and the score of the
+member instead (requires Redis 7.2+).</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>
+redis.zrank <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;two&quot;</span>                  <span class="c"># =&gt; 1</span>
+redis.zrank <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;two&quot;</span>, withscore: <span class="n">true</span> <span class="c"># =&gt; [1, &quot;2&quot;]</span>
+redis.zrank <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;three&quot;</span>                <span class="c"># =&gt; nil</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L26" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1132,10 +2127,19 @@
         <a class="method-permalink" href="#zrem%28key%3AString%2Cvalue%3AString%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Remove <code>value</code> from the sorted set stored at <code>key</code>, returning <code>1</code> if it was
+removed or <code>0</code> if it was not a member.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>
+redis.zrem <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;one&quot;</span> <span class="c"># =&gt; 1</span>
+redis.zrem <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;one&quot;</span> <span class="c"># =&gt; 0</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/sorted_set.cr#L208" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L465" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1148,10 +2152,18 @@
         <a class="method-permalink" href="#zrem%28key%3AString%2Cvalues%3AEnumerable%28String%29%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Remove one or more <code>values</code> from the sorted set stored at <code>key</code>, returning
+the number of members removed. Values that are not members are ignored.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>
+redis.zrem <span class="s">&quot;scores&quot;</span>, <span class="s">%w[one two three]</span> <span class="c"># =&gt; 2</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/sorted_set.cr#L216" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L487" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1164,10 +2176,18 @@
         <a class="method-permalink" href="#zrem%28key%3AString%2C%2Avalues%3AString%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Remove one or more <code>values</code> from the sorted set stored at <code>key</code>, returning
+the number of members removed. Values that are not members are ignored.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>
+redis.zrem <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;three&quot;</span> <span class="c"># =&gt; 2</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/sorted_set.cr#L212" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L476" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1180,10 +2200,23 @@
         <a class="method-permalink" href="#zremrangebylex%28key%3AString%2Cmin%3AString%2Cmax%3AString%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Remove all members of the sorted set stored at <code>key</code> between the
+lexicographical bounds <code>min</code> and <code>max</code>, returning the number of members
+removed. Both bounds must be prefixed with <code>[</code> (inclusive) or <code>(</code>
+(exclusive), or be <code>&quot;-&quot;</code> or <code>&quot;+&quot;</code> for unbounded ranges.</p>
+<p>This is only meaningful when all members share the same score.</p>
+<p>Raises <code>ArgumentError</code> if either bound is not formatted correctly.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;letters&quot;</span>, <span class="s">&quot;0&quot;</span>, <span class="s">&quot;a&quot;</span>, <span class="s">&quot;0&quot;</span>, <span class="s">&quot;b&quot;</span>, <span class="s">&quot;0&quot;</span>, <span class="s">&quot;c&quot;</span>, <span class="s">&quot;0&quot;</span>, <span class="s">&quot;d&quot;</span>
+redis.zremrangebylex <span class="s">&quot;letters&quot;</span>, <span class="s">&quot;[a&quot;</span>, <span class="s">&quot;(c&quot;</span> <span class="c"># =&gt; 2</span>
+redis.zremrangebylex <span class="s">&quot;letters&quot;</span>, <span class="s">&quot;-&quot;</span>, <span class="s">&quot;+&quot;</span>   <span class="c"># =&gt; 2</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/sorted_set.cr#L85" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L244" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1196,10 +2229,23 @@
         <a class="method-permalink" href="#zremrangebylex%28key%3AString%2Crange%3ARange%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Remove all members of the sorted set stored at <code>key</code> that fall within the
+lexicographical <code>range</code>, returning the number of members removed. The
+beginning of the range is always inclusive, and the end is exclusive if the
+range excludes its end (<code>...</code>). Beginless and endless ranges are unbounded
+on that side.</p>
+<p>This is only meaningful when all members share the same score.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;letters&quot;</span>, <span class="s">&quot;0&quot;</span>, <span class="s">&quot;a&quot;</span>, <span class="s">&quot;0&quot;</span>, <span class="s">&quot;b&quot;</span>, <span class="s">&quot;0&quot;</span>, <span class="s">&quot;c&quot;</span>, <span class="s">&quot;0&quot;</span>, <span class="s">&quot;d&quot;</span>
+redis.zremrangebylex <span class="s">&quot;letters&quot;</span>, <span class="s">&quot;a&quot;</span>...<span class="s">&quot;c&quot;</span> <span class="c"># =&gt; 2</span>
+redis.zremrangebylex <span class="s">&quot;letters&quot;</span>, ..<span class="s">&quot;c&quot;</span>     <span class="c"># =&gt; 1</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/sorted_set.cr#L65" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L210" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1212,10 +2258,20 @@
         <a class="method-permalink" href="#zremrangebyrank%28key%3AString%2Cstart%3AInt64%7CString%2Cstop%3AInt64%7CString%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Remove all members of the sorted set stored at <code>key</code> with 0-based ranks
+between <code>start</code> and <code>stop</code> (inclusive), ordered from lowest to highest
+score, returning the number of members removed. Negative ranks count from
+the end, so <code>-1</code> is the highest-scored member.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zremrangebyrank <span class="s">&quot;scores&quot;</span>, <span class="n">0</span>, <span class="n">1</span> <span class="c"># =&gt; 2</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/sorted_set.cr#L132" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L329" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1228,10 +2284,21 @@
         <a class="method-permalink" href="#zremrangebyrank%28key%3AString%2Crange%3ARange%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Remove all members of the sorted set stored at <code>key</code> whose 0-based rank
+(ordered from lowest to highest score) falls within <code>range</code>, returning the
+number of members removed. Negative ranks count from the end, so <code>-1</code> is the
+highest-scored member.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>, <span class="s">&quot;4&quot;</span>, <span class="s">&quot;four&quot;</span>
+redis.zremrangebyrank <span class="s">&quot;scores&quot;</span>, <span class="n">0</span>...<span class="n">2</span> <span class="c"># =&gt; 2 (removes &quot;one&quot; and &quot;two&quot;)</span>
+redis.zremrangebyrank <span class="s">&quot;scores&quot;</span>, <span class="n">-1</span>..  <span class="c"># =&gt; 1 (removes &quot;four&quot;)</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/sorted_set.cr#L116" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L304" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1244,10 +2311,20 @@
         <a class="method-permalink" href="#zremrangebyscore%28key%3AString%2Cmin%3AString%7CFloat64%2Cmax%3AString%7CFloat64%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Remove all members of the sorted set stored at <code>key</code> with scores between
+<code>min</code> and <code>max</code> (inclusive), returning the number of members removed.
+Prefix a score with <code>(</code> to make it exclusive, or use <code>&quot;-inf&quot;</code> and <code>&quot;+inf&quot;</code>
+for unbounded ranges.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zremrangebyscore <span class="s">&quot;scores&quot;</span>, min: <span class="n">1.0</span>, max: <span class="s">&quot;(3&quot;</span> <span class="c"># =&gt; 2</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/sorted_set.cr#L112" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L290" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1260,10 +2337,21 @@
         <a class="method-permalink" href="#zremrangebyscore%28key%3AString%2Crange%3ARange%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Remove all members of the sorted set stored at <code>key</code> with scores within
+<code>range</code>, returning the number of members removed. The end of the range is
+exclusive if the range excludes its end (<code>...</code>). Beginless and endless
+ranges are unbounded on that side.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>, <span class="s">&quot;4&quot;</span>, <span class="s">&quot;four&quot;</span>
+redis.zremrangebyscore <span class="s">&quot;scores&quot;</span>, <span class="n">1</span>...<span class="n">3</span> <span class="c"># =&gt; 2</span>
+redis.zremrangebyscore <span class="s">&quot;scores&quot;</span>, ..<span class="n">3.5</span> <span class="c"># =&gt; 1</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/sorted_set.cr#L96" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L265" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1276,10 +2364,24 @@
         <a class="method-permalink" href="#zrevrange%28key%3AString%2Cstarting%3AString%7CInt64%2Cending%3AString%7CInt64%2Cwith_scores%3ABool%3Dfalse%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Return the members of the sorted set stored at <code>key</code> with ranks between
+<code>starting</code> and <code>ending</code> (inclusive), ordered from highest to lowest score.
+Negative ranks count from the end, so <code>-1</code> is the lowest-scored member.</p>
+<p>If <code>with_scores</code> is <code>true</code>, each member is followed by its score in the
+returned <code>Array</code>.</p>
+<p><span class="flag purple">NOTE</span>  The <code>ZREVRANGE</code> command is deprecated as of Redis 6.2. Prefer <code><a href="../../Redis/Commands/SortedSet.html#zrange%28key%3AString%2Cstart%3AString%7CInt64%2Cstop%3AString%7CInt64%2Cbyorder%3AZRangeOrder%7CNil%3Dnil%2Crev%3ABool%7CNil%3Dnil%2Climit%3ATuple%28String%7CInt%2CString%7CInt%29%7CNil%3Dnil%2Cwith_scores%3ABool%3Dfalse%29-instance-method">#zrange</a></code>
+with <code>rev: true</code>.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>, <span class="s">&quot;2&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;three&quot;</span>
+redis.zrevrange <span class="s">&quot;scores&quot;</span>, <span class="n">0</span>, <span class="n">-1</span>                   <span class="c"># =&gt; [&quot;three&quot;, &quot;two&quot;, &quot;one&quot;]</span>
+redis.zrevrange <span class="s">&quot;scores&quot;</span>, <span class="n">0</span>, <span class="n">1</span>, with_scores: <span class="n">true</span> <span class="c"># =&gt; [&quot;three&quot;, &quot;3&quot;, &quot;two&quot;, &quot;2&quot;]</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/sorted_set.cr#L6" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L48" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1292,10 +2394,25 @@
         <a class="method-permalink" href="#zscan%28key%3AString%2Ccursor%3AString%2Cmatchpattern%3AString%7CNil%3Dnil%2Ccount%3AString%7CNil%3Dnil%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Incrementally iterate over the members of the sorted set stored at <code>key</code>,
+starting at <code>cursor</code> (use <code>&quot;0&quot;</code> to begin). Returns an <code>Array</code> containing the
+next cursor followed by an <code>Array</code> of alternating members and scores. When
+the returned cursor is <code>&quot;0&quot;</code>, iteration is complete.</p>
+<ul>
+<li><code>match</code> only returns members matching the given glob-style pattern</li>
+<li><code>count</code> is a hint for how many members Redis should examine per call</li>
+</ul>
+<p><span class="flag purple">NOTE</span>  Most of the time, you will want to use <code><a href="../../Redis/Client.html#zscan_each%28key%3AString%2C%2A%2Cmatchpattern%3AString%7CNil%3Dnil%2Ccount%3AString%7CInt%7CNil%3Dnil%2C%26%29%3ANil-instance-method">Redis::Client#zscan_each</a></code>
+instead, which handles the cursor for you.</p>
+<pre><code class="language-crystal">cursor, members <span class="o">=</span> redis.zscan(<span class="s">&quot;scores&quot;</span>, <span class="s">&quot;0&quot;</span>).<span class="k">as</span>(<span class="t">Array</span>)</code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/sorted_set.cr#L232" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L974" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1308,10 +2425,19 @@
         <a class="method-permalink" href="#zscore%28key%3AString%2Cvalue%3AString%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Return the score of <code>value</code> in the sorted set stored at <code>key</code>, or <code>nil</code> if
+<code>value</code> is not a member or <code>key</code> does not exist.</p>
+<pre><code class="language-crystal">redis.zadd <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;1&quot;</span>, <span class="s">&quot;one&quot;</span>
+redis.zscore <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;one&quot;</span> <span class="c"># =&gt; &quot;1&quot;</span>
+redis.zscore <span class="s">&quot;scores&quot;</span>, <span class="s">&quot;two&quot;</span> <span class="c"># =&gt; nil</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/sorted_set.cr#L228" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/sorted_set.cr#L560" target="_blank">View source</a>]
         
       </div>
     </div>

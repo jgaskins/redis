@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Crystal Docs 1.18.2">
-<meta name="crystal_docs.project_version" content="0.16.0">
+<meta name="crystal_docs.project_version" content="0.17.0">
 <meta name="crystal_docs.project_name" content="redis">
 
 
@@ -14,7 +14,7 @@
 <script type="text/javascript" src="../../js/doc.js"></script>
 
   <meta name="repository-name" content="redis">
-  <title>Redis::Commands::Set - redis 0.16.0</title>
+  <title>Redis::Commands::Set - redis 0.17.0</title>
   <script type="text/javascript">
     CrystalDocs.base_path = "../../";
   </script>
@@ -45,7 +45,7 @@
       </h1>
 
       <span class="project-version">
-        0.16.0
+        0.17.0
       </span>
     </div>
   </div>
@@ -181,6 +181,16 @@
       <a href="../../Redis/Commands/SortedSet.html">SortedSet</a>
       
         <ul>
+  
+  <li class=" " data-id="redis/Redis/Commands/SortedSet/ZINTERAggregate" data-name="redis::commands::sortedset::zinteraggregate">
+      <a href="../../Redis/Commands/SortedSet/ZINTERAggregate.html">ZINTERAggregate</a>
+      
+    </li>
+  
+  <li class=" " data-id="redis/Redis/Commands/SortedSet/ZMPOPSide" data-name="redis::commands::sortedset::zmpopside">
+      <a href="../../Redis/Commands/SortedSet/ZMPOPSide.html">ZMPOPSide</a>
+      
+    </li>
   
   <li class=" " data-id="redis/Redis/Commands/SortedSet/ZRangeOrder" data-name="redis::commands::sortedset::zrangeorder">
       <a href="../../Redis/Commands/SortedSet/ZRangeOrder.html">ZRangeOrder</a>
@@ -479,6 +489,26 @@
   
 </ul>
 
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class="parent " data-id="redis/Redis/SentinelClient" data-name="redis::sentinelclient">
+      <a href="../../Redis/SentinelClient.html">SentinelClient</a>
+      
+        <ul>
+  
+  <li class=" " data-id="redis/Redis/SentinelClient/MasterChange" data-name="redis::sentinelclient::masterchange">
+      <a href="../../Redis/SentinelClient/MasterChange.html">MasterChange</a>
+      
+    </li>
+  
+  <li class=" " data-id="redis/Redis/SentinelClient/SentinelInfo" data-name="redis::sentinelclient::sentinelinfo">
+      <a href="../../Redis/SentinelClient/SentinelInfo.html">SentinelInfo</a>
       
     </li>
   
@@ -865,7 +895,7 @@
   </h2>
   
     
-      <a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/set.cr#L1" target="_blank">
+      <a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L1" target="_blank">
         commands/set.cr
       </a>
     
@@ -896,55 +926,140 @@
       <li class="entry-summary">
         <a href="#sadd%28key%3AString%2Cvalues%3AEnumerable%28String%29%29-instance-method" class="signature"><strong>#sadd</strong>(key : String, values : Enumerable(String))</a>
         
+          <div class="summary"><p>Add one or more <code>values</code> to the set stored at <code>key</code>, returning the number of values that were added.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#sadd%28key%3AString%2C%2Avalues%3AString%29-instance-method" class="signature"><strong>#sadd</strong>(key : String, *values : String)</a>
+        
+          <div class="summary"><p>Add one or more <code>values</code> to the set stored at <code>key</code>, returning the number of values that were added.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#scard%28key%3AString%29-instance-method" class="signature"><strong>#scard</strong>(key : String)</a>
         
+          <div class="summary"><p>Return the number of members in the set stored at <code>key</code>, or <code>0</code> if <code>key</code> does not exist.</p></div>
+        
       </li>
     
       <li class="entry-summary">
-        <a href="#sdiff%28first%3AString%2Csecond%3AString%29-instance-method" class="signature"><strong>#sdiff</strong>(first : String, second : String)</a>
+        <a href="#sdiff%28first%3AString%2C%2Aothers%3AString%29-instance-method" class="signature"><strong>#sdiff</strong>(first : String, *others : String)</a>
+        
+          <div class="summary"><p>Return the members of the set stored at <code>first</code> that are not in any of the sets stored at <code>others</code>, as an <code>Array</code> in no particular order.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sdiffstore%28destination%3AString%2Cothers%3AEnumerable%28String%29%29-instance-method" class="signature"><strong>#sdiffstore</strong>(destination : String, others : Enumerable(String))</a>
+        
+          <div class="summary"><p>Store the members of the first set in <code>others</code> that are not in any of the remaining sets in <code>others</code> at <code>destination</code>, returning the number of members in the resulting set.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sdiffstore%28destination%3AString%2C%2Aothers%3AString%29-instance-method" class="signature"><strong>#sdiffstore</strong>(destination : String, *others : String)</a>
+        
+          <div class="summary"><p>Store the members of the first set in <code>others</code> that are not in any of the remaining sets in <code>others</code> at <code>destination</code>, returning the number of members in the resulting set.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#sinter%28keys%3AEnumerable%28String%29%29-instance-method" class="signature"><strong>#sinter</strong>(keys : Enumerable(String))</a>
         
+          <div class="summary"><p>Return the members that are in all of the sets stored at <code>keys</code>, as an <code>Array</code> in no particular order.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#sinter%28first%3AString%2C%2Aothers%3AString%29-instance-method" class="signature"><strong>#sinter</strong>(first : String, *others : String)</a>
+        
+          <div class="summary"><p>Return the members that are in all of the sets stored at <code>first</code> and <code>others</code>, as an <code>Array</code> in no particular order.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sinterstore%28destination%3AString%2Cothers%3AEnumerable%28String%29%29-instance-method" class="signature"><strong>#sinterstore</strong>(destination : String, others : Enumerable(String))</a>
+        
+          <div class="summary"><p>Store the members that are in all of the sets stored at <code>others</code> in <code>destination</code>, returning the number of members in the resulting set.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sinterstore%28destination%3AString%2C%2Aothers%3AString%29-instance-method" class="signature"><strong>#sinterstore</strong>(destination : String, *others : String)</a>
+        
+          <div class="summary"><p>Store the members that are in all of the sets stored at <code>others</code> in <code>destination</code>, returning the number of members in the resulting set.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#sismember%28key%3AString%2Cvalue%3AString%29-instance-method" class="signature"><strong>#sismember</strong>(key : String, value : String)</a>
         
+          <div class="summary"><p>Return <code>1</code> if <code>value</code> is a member of the set stored at <code>key</code>, or <code>0</code> if it is not or <code>key</code> does not exist.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#smembers%28key%3AString%29-instance-method" class="signature"><strong>#smembers</strong>(key : String)</a>
+        
+          <div class="summary"><p>Return all of the members of the set stored at <code>key</code> as an <code>Array</code>, in no particular order.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#smove%28source%3AString%2Cdestination%3AString%2Cmember%3AString%29-instance-method" class="signature"><strong>#smove</strong>(source : String, destination : String, member : String)</a>
+        
+          <div class="summary"><p>Atomically move <code>member</code> from the set stored at <code>source</code> to the set stored at <code>destination</code>.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#srem%28key%3AString%2Cmembers%3AEnumerable%28String%29%29-instance-method" class="signature"><strong>#srem</strong>(key : String, members : Enumerable(String))</a>
         
+          <div class="summary"><p>Remove one or more <code>members</code> from the set stored at <code>key</code>, returning the number of members that were removed.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#srem%28key%3AString%2C%2Avalues%3AString%29-instance-method" class="signature"><strong>#srem</strong>(key : String, *values : String)</a>
         
+          <div class="summary"><p>Remove one or more <code>values</code> from the set stored at <code>key</code>, returning the number of values that were removed.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#sscan%28key%3AString%2Ccursor%3AString%2Cmatchpattern%3AString%7CNil%3Dnil%2Ccount%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#sscan</strong>(key : String, cursor : String, match pattern : String | Nil = <span class="n">nil</span>, count : String | Nil = <span class="n">nil</span>)</a>
+        
+          <div class="summary"><p>Execute the <code>SSCAN</code> command to return a subset of members in the set stored at <code>key</code>, allowing you to iterate through the members of the set without blocking the Redis server for too long at a time.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sunion%28keys%3AEnumerable%28String%29%29-instance-method" class="signature"><strong>#sunion</strong>(keys : Enumerable(String))</a>
+        
+          <div class="summary"><p>Return the members that are in any of the sets stored at <code>keys</code> as an <code>Array</code>, in no particular order.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sunion%28%2Akeys%3AString%29-instance-method" class="signature"><strong>#sunion</strong>(*keys : String)</a>
+        
+          <div class="summary"><p>Return the members that are in any of the sets stored at <code>keys</code> as an <code>Array</code>, in no particular order.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sunionstore%28destination%3AString%2Cothers%3AEnumerable%28String%29%29-instance-method" class="signature"><strong>#sunionstore</strong>(destination : String, others : Enumerable(String))</a>
+        
+          <div class="summary"><p>Store the members that are in any of the sets stored at <code>others</code> in <code>destination</code>, returning the number of members in the resulting set.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sunionstore%28destination%3AString%2C%2Aothers%3AString%29-instance-method" class="signature"><strong>#sunionstore</strong>(destination : String, *others : String)</a>
+        
+          <div class="summary"><p>Store the members that are in any of the sets stored at <code>others</code> in <code>destination</code>, returning the number of members in the resulting set.</p></div>
         
       </li>
     
@@ -980,10 +1095,18 @@
         <a class="method-permalink" href="#sadd%28key%3AString%2Cvalues%3AEnumerable%28String%29%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Add one or more <code>values</code> to the set stored at <code>key</code>, returning the number of
+values that were added. Values already in the set are not counted.</p>
+<pre><code class="language-crystal">redis.sadd <span class="s">&quot;colors&quot;</span>, <span class="s">%w[red green]</span>  <span class="c"># =&gt; 2</span>
+redis.sadd <span class="s">&quot;colors&quot;</span>, <span class="s">%w[green blue]</span> <span class="c"># =&gt; 1</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/set.cr#L6" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L20" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -996,10 +1119,18 @@
         <a class="method-permalink" href="#sadd%28key%3AString%2C%2Avalues%3AString%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Add one or more <code>values</code> to the set stored at <code>key</code>, returning the number of
+values that were added. Values already in the set are not counted.</p>
+<pre><code class="language-crystal">redis.sadd <span class="s">&quot;colors&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;green&quot;</span>  <span class="c"># =&gt; 2</span>
+redis.sadd <span class="s">&quot;colors&quot;</span>, <span class="s">&quot;green&quot;</span>, <span class="s">&quot;blue&quot;</span> <span class="c"># =&gt; 1</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/set.cr#L2" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L9" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1012,26 +1143,95 @@
         <a class="method-permalink" href="#scard%28key%3AString%29-instance-method">#</a>
       </div>
       
-      <br/>
-      <div>
-        
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/set.cr#L52" target="_blank">View source</a>]
-        
-      </div>
-    </div>
-  
-    <div class="entry-detail" id="sdiff(first:String,second:String)-instance-method">
-      <div class="signature">
-        
-        def <strong>sdiff</strong>(first : String, second : String)
-
-        <a class="method-permalink" href="#sdiff%28first%3AString%2Csecond%3AString%29-instance-method">#</a>
-      </div>
+        <div class="doc">
+          
+          <p>Return the number of members in the set stored at <code>key</code>, or <code>0</code> if <code>key</code> does
+not exist.</p>
+<pre><code class="language-crystal">redis.sadd <span class="s">&quot;colors&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;green&quot;</span>
+redis.scard <span class="s">&quot;colors&quot;</span> <span class="c"># =&gt; 2</span></code></pre>
+        </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/set.cr#L36" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L245" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sdiff(first:String,*others:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>sdiff</strong>(first : String, *others : String)
+
+        <a class="method-permalink" href="#sdiff%28first%3AString%2C%2Aothers%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return the members of the set stored at <code>first</code> that are not in any of the
+sets stored at <code>others</code>, as an <code>Array</code> in no particular order.</p>
+<pre><code class="language-crystal">redis.sadd <span class="s">&quot;primary&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;green&quot;</span>, <span class="s">&quot;blue&quot;</span>
+redis.sadd <span class="s">&quot;warm&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;orange&quot;</span>
+redis.sdiff <span class="s">&quot;primary&quot;</span>, <span class="s">&quot;warm&quot;</span> <span class="c"># =&gt; [&quot;green&quot;, &quot;blue&quot;]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L88" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sdiffstore(destination:String,others:Enumerable(String))-instance-method">
+      <div class="signature">
+        
+        def <strong>sdiffstore</strong>(destination : String, others : Enumerable(String))
+
+        <a class="method-permalink" href="#sdiffstore%28destination%3AString%2Cothers%3AEnumerable%28String%29%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Store the members of the first set in <code>others</code> that are not in any of the
+remaining sets in <code>others</code> at <code>destination</code>, returning the number of members
+in the resulting set. If <code>destination</code> already exists, it is overwritten.</p>
+<pre><code class="language-crystal">redis.sadd <span class="s">&quot;primary&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;green&quot;</span>, <span class="s">&quot;blue&quot;</span>
+redis.sadd <span class="s">&quot;warm&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;orange&quot;</span>
+redis.sdiffstore <span class="s">&quot;cool&quot;</span>, <span class="s">%w[primary warm]</span> <span class="c"># =&gt; 2</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L114" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sdiffstore(destination:String,*others:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>sdiffstore</strong>(destination : String, *others : String)
+
+        <a class="method-permalink" href="#sdiffstore%28destination%3AString%2C%2Aothers%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Store the members of the first set in <code>others</code> that are not in any of the
+remaining sets in <code>others</code> at <code>destination</code>, returning the number of members
+in the resulting set. If <code>destination</code> already exists, it is overwritten.</p>
+<pre><code class="language-crystal">redis.sadd <span class="s">&quot;primary&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;green&quot;</span>, <span class="s">&quot;blue&quot;</span>
+redis.sadd <span class="s">&quot;warm&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;orange&quot;</span>
+redis.sdiffstore <span class="s">&quot;cool&quot;</span>, <span class="s">&quot;primary&quot;</span>, <span class="s">&quot;warm&quot;</span> <span class="c"># =&gt; 2</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L101" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1044,10 +1244,19 @@
         <a class="method-permalink" href="#sinter%28keys%3AEnumerable%28String%29%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Return the members that are in all of the sets stored at <code>keys</code>, as an
+<code>Array</code> in no particular order.</p>
+<pre><code class="language-crystal">redis.sadd <span class="s">&quot;primary&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;green&quot;</span>, <span class="s">&quot;blue&quot;</span>
+redis.sadd <span class="s">&quot;warm&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;orange&quot;</span>
+redis.sinter <span class="s">%w[primary warm]</span> <span class="c"># =&gt; [&quot;red&quot;]</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/set.cr#L44" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L142" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1060,10 +1269,71 @@
         <a class="method-permalink" href="#sinter%28first%3AString%2C%2Aothers%3AString%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Return the members that are in all of the sets stored at <code>first</code> and
+<code>others</code>, as an <code>Array</code> in no particular order.</p>
+<pre><code class="language-crystal">redis.sadd <span class="s">&quot;primary&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;green&quot;</span>, <span class="s">&quot;blue&quot;</span>
+redis.sadd <span class="s">&quot;warm&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;orange&quot;</span>
+redis.sinter <span class="s">&quot;primary&quot;</span>, <span class="s">&quot;warm&quot;</span> <span class="c"># =&gt; [&quot;red&quot;]</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/set.cr#L40" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L130" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sinterstore(destination:String,others:Enumerable(String))-instance-method">
+      <div class="signature">
+        
+        def <strong>sinterstore</strong>(destination : String, others : Enumerable(String))
+
+        <a class="method-permalink" href="#sinterstore%28destination%3AString%2Cothers%3AEnumerable%28String%29%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Store the members that are in all of the sets stored at <code>others</code> in
+<code>destination</code>, returning the number of members in the resulting set. If
+<code>destination</code> already exists, it is overwritten.</p>
+<pre><code class="language-crystal">redis.sadd <span class="s">&quot;primary&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;green&quot;</span>, <span class="s">&quot;blue&quot;</span>
+redis.sadd <span class="s">&quot;warm&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;orange&quot;</span>
+redis.sinterstore <span class="s">&quot;both&quot;</span>, <span class="s">%w[primary warm]</span> <span class="c"># =&gt; 1</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L172" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sinterstore(destination:String,*others:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>sinterstore</strong>(destination : String, *others : String)
+
+        <a class="method-permalink" href="#sinterstore%28destination%3AString%2C%2Aothers%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Store the members that are in all of the sets stored at <code>others</code> in
+<code>destination</code>, returning the number of members in the resulting set. If
+<code>destination</code> already exists, it is overwritten.</p>
+<pre><code class="language-crystal">redis.sadd <span class="s">&quot;primary&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;green&quot;</span>, <span class="s">&quot;blue&quot;</span>
+redis.sadd <span class="s">&quot;warm&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;orange&quot;</span>
+redis.sinterstore <span class="s">&quot;both&quot;</span>, <span class="s">&quot;primary&quot;</span>, <span class="s">&quot;warm&quot;</span> <span class="c"># =&gt; 1</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L159" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1076,10 +1346,19 @@
         <a class="method-permalink" href="#sismember%28key%3AString%2Cvalue%3AString%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Return <code>1</code> if <code>value</code> is a member of the set stored at <code>key</code>, or <code>0</code> if it
+is not or <code>key</code> does not exist.</p>
+<pre><code class="language-crystal">redis.sadd <span class="s">&quot;colors&quot;</span>, <span class="s">&quot;red&quot;</span>
+redis.sismember <span class="s">&quot;colors&quot;</span>, <span class="s">&quot;red&quot;</span>  <span class="c"># =&gt; 1</span>
+redis.sismember <span class="s">&quot;colors&quot;</span>, <span class="s">&quot;blue&quot;</span> <span class="c"># =&gt; 0</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/set.cr#L14" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L36" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1092,10 +1371,46 @@
         <a class="method-permalink" href="#smembers%28key%3AString%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Return all of the members of the set stored at <code>key</code> as an <code>Array</code>, in no
+particular order. If <code>key</code> does not exist, the <code>Array</code> is empty.</p>
+<p><span class="flag purple">NOTE</span>  This returns the entire set at once. For large sets, consider using
+<code><a href="../../Redis/Client.html#sscan_each%28key%3AString%2C%2A%2Cmatchpattern%3AString%7CNil%3Dnil%2Ccount%3AString%7CInt%7CNil%3Dnil%2C%26%29%3ANil-instance-method">Redis::Client#sscan_each</a></code> to avoid blocking the Redis server.</p>
+<pre><code class="language-crystal">redis.sadd <span class="s">&quot;colors&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;green&quot;</span>
+redis.smembers <span class="s">&quot;colors&quot;</span> <span class="c"># =&gt; [&quot;red&quot;, &quot;green&quot;]</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/set.cr#L18" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L50" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="smove(source:String,destination:String,member:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>smove</strong>(source : String, destination : String, member : String)
+
+        <a class="method-permalink" href="#smove%28source%3AString%2Cdestination%3AString%2Cmember%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Atomically move <code>member</code> from the set stored at <code>source</code> to the set stored at
+<code>destination</code>. Returns <code>1</code> if <code>member</code> was moved, or <code>0</code> if it was not in
+<code>source</code>.</p>
+<pre><code class="language-crystal">redis.sadd <span class="s">&quot;todo&quot;</span>, <span class="s">&quot;laundry&quot;</span>
+redis.smove <span class="s">&quot;todo&quot;</span>, <span class="s">&quot;done&quot;</span>, <span class="s">&quot;laundry&quot;</span> <span class="c"># =&gt; 1</span>
+redis.smove <span class="s">&quot;todo&quot;</span>, <span class="s">&quot;done&quot;</span>, <span class="s">&quot;laundry&quot;</span> <span class="c"># =&gt; 0</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L258" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1108,10 +1423,18 @@
         <a class="method-permalink" href="#srem%28key%3AString%2Cmembers%3AEnumerable%28String%29%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Remove one or more <code>members</code> from the set stored at <code>key</code>, returning the
+number of members that were removed.</p>
+<pre><code class="language-crystal">redis.sadd <span class="s">&quot;colors&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;green&quot;</span>
+redis.srem <span class="s">&quot;colors&quot;</span>, <span class="s">%w[red blue]</span> <span class="c"># =&gt; 1</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/set.cr#L26" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L72" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1124,10 +1447,18 @@
         <a class="method-permalink" href="#srem%28key%3AString%2C%2Avalues%3AString%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Remove one or more <code>values</code> from the set stored at <code>key</code>, returning the
+number of values that were removed.</p>
+<pre><code class="language-crystal">redis.sadd <span class="s">&quot;colors&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;green&quot;</span>
+redis.srem <span class="s">&quot;colors&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;blue&quot;</span> <span class="c"># =&gt; 1</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/set.cr#L22" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L61" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1140,10 +1471,133 @@
         <a class="method-permalink" href="#sscan%28key%3AString%2Ccursor%3AString%2Cmatchpattern%3AString%7CNil%3Dnil%2Ccount%3AString%7CNil%3Dnil%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Execute the <code>SSCAN</code> command to return a subset of members in the set stored
+at <code>key</code>, allowing you to iterate through the members of the set without
+blocking the Redis server for too long at a time. Pass <code>match</code> to return only
+members matching a glob-style pattern and <code>count</code> to hint at how many members
+to return per call.</p>
+<p><span class="flag purple">NOTE</span>  You probably want to use <code><a href="../../Redis/Client.html#sscan_each%28key%3AString%2C%2A%2Cmatchpattern%3AString%7CNil%3Dnil%2Ccount%3AString%7CInt%7CNil%3Dnil%2C%26%29%3ANil-instance-method">Redis::Client#sscan_each</a></code> instead of using
+this method directly.</p>
+<pre><code class="language-crystal">cursor <span class="o">=</span> <span class="s">&quot;0&quot;</span>
+loop <span class="k">do</span>
+  response <span class="o">=</span> redis.sscan(key, cursor)
+  cursor, members <span class="o">=</span> response.<span class="k">as</span>(<span class="t">Array</span>)
+  cursor <span class="o">=</span> cursor.<span class="k">as</span>(<span class="t">String</span>)
+  members.<span class="k">as</span>(<span class="t">Array</span>).each <span class="k">do</span> <span class="o">|</span>member<span class="o">|</span>
+    <span class="c"># Do something with that set member...</span>
+  <span class="k">end</span>
+  <span class="k">break</span> <span class="k">if</span> cursor <span class="o">==</span> <span class="s">&quot;0&quot;</span>
+<span class="k">end</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/commands/set.cr#L56" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L283" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sunion(keys:Enumerable(String))-instance-method">
+      <div class="signature">
+        
+        def <strong>sunion</strong>(keys : Enumerable(String))
+
+        <a class="method-permalink" href="#sunion%28keys%3AEnumerable%28String%29%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return the members that are in any of the sets stored at <code>keys</code> as an
+<code>Array</code>, in no particular order.</p>
+<pre><code class="language-crystal">redis.sadd <span class="s">&quot;primary&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;green&quot;</span>, <span class="s">&quot;blue&quot;</span>
+redis.sadd <span class="s">&quot;warm&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;orange&quot;</span>
+redis.sunion <span class="s">%w[primary warm]</span> <span class="c"># =&gt; [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;, &quot;orange&quot;]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L200" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sunion(*keys:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>sunion</strong>(*keys : String)
+
+        <a class="method-permalink" href="#sunion%28%2Akeys%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Return the members that are in any of the sets stored at <code>keys</code> as an
+<code>Array</code>, in no particular order.</p>
+<pre><code class="language-crystal">redis.sadd <span class="s">&quot;primary&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;green&quot;</span>, <span class="s">&quot;blue&quot;</span>
+redis.sadd <span class="s">&quot;warm&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;orange&quot;</span>
+redis.sunion <span class="s">&quot;primary&quot;</span>, <span class="s">&quot;warm&quot;</span> <span class="c"># =&gt; [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;, &quot;orange&quot;]</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L188" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sunionstore(destination:String,others:Enumerable(String))-instance-method">
+      <div class="signature">
+        
+        def <strong>sunionstore</strong>(destination : String, others : Enumerable(String))
+
+        <a class="method-permalink" href="#sunionstore%28destination%3AString%2Cothers%3AEnumerable%28String%29%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Store the members that are in any of the sets stored at <code>others</code> in
+<code>destination</code>, returning the number of members in the resulting set. If
+<code>destination</code> already exists, it is overwritten.</p>
+<pre><code class="language-crystal">redis.sadd <span class="s">&quot;primary&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;green&quot;</span>, <span class="s">&quot;blue&quot;</span>
+redis.sadd <span class="s">&quot;warm&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;orange&quot;</span>
+redis.sunionstore <span class="s">&quot;all&quot;</span>, <span class="s">%w[primary warm]</span> <span class="c"># =&gt; 4</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L230" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sunionstore(destination:String,*others:String)-instance-method">
+      <div class="signature">
+        
+        def <strong>sunionstore</strong>(destination : String, *others : String)
+
+        <a class="method-permalink" href="#sunionstore%28destination%3AString%2C%2Aothers%3AString%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Store the members that are in any of the sets stored at <code>others</code> in
+<code>destination</code>, returning the number of members in the resulting set. If
+<code>destination</code> already exists, it is overwritten.</p>
+<pre><code class="language-crystal">redis.sadd <span class="s">&quot;primary&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;green&quot;</span>, <span class="s">&quot;blue&quot;</span>
+redis.sadd <span class="s">&quot;warm&quot;</span>, <span class="s">&quot;red&quot;</span>, <span class="s">&quot;orange&quot;</span>
+redis.sunionstore <span class="s">&quot;all&quot;</span>, <span class="s">&quot;primary&quot;</span>, <span class="s">&quot;warm&quot;</span> <span class="c"># =&gt; 4</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/commands/set.cr#L217" target="_blank">View source</a>]
         
       </div>
     </div>

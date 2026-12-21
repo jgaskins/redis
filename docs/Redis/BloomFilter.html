@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Crystal Docs 1.18.2">
-<meta name="crystal_docs.project_version" content="0.16.0">
+<meta name="crystal_docs.project_version" content="0.17.0">
 <meta name="crystal_docs.project_name" content="redis">
 
 
@@ -14,7 +14,7 @@
 <script type="text/javascript" src="../js/doc.js"></script>
 
   <meta name="repository-name" content="redis">
-  <title>Redis::BloomFilter - redis 0.16.0</title>
+  <title>Redis::BloomFilter - redis 0.17.0</title>
   <script type="text/javascript">
     CrystalDocs.base_path = "../";
   </script>
@@ -45,7 +45,7 @@
       </h1>
 
       <span class="project-version">
-        0.16.0
+        0.17.0
       </span>
     </div>
   </div>
@@ -181,6 +181,16 @@
       <a href="../Redis/Commands/SortedSet.html">SortedSet</a>
       
         <ul>
+  
+  <li class=" " data-id="redis/Redis/Commands/SortedSet/ZINTERAggregate" data-name="redis::commands::sortedset::zinteraggregate">
+      <a href="../Redis/Commands/SortedSet/ZINTERAggregate.html">ZINTERAggregate</a>
+      
+    </li>
+  
+  <li class=" " data-id="redis/Redis/Commands/SortedSet/ZMPOPSide" data-name="redis::commands::sortedset::zmpopside">
+      <a href="../Redis/Commands/SortedSet/ZMPOPSide.html">ZMPOPSide</a>
+      
+    </li>
   
   <li class=" " data-id="redis/Redis/Commands/SortedSet/ZRangeOrder" data-name="redis::commands::sortedset::zrangeorder">
       <a href="../Redis/Commands/SortedSet/ZRangeOrder.html">ZRangeOrder</a>
@@ -479,6 +489,26 @@
   
 </ul>
 
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class="parent " data-id="redis/Redis/SentinelClient" data-name="redis::sentinelclient">
+      <a href="../Redis/SentinelClient.html">SentinelClient</a>
+      
+        <ul>
+  
+  <li class=" " data-id="redis/Redis/SentinelClient/MasterChange" data-name="redis::sentinelclient::masterchange">
+      <a href="../Redis/SentinelClient/MasterChange.html">MasterChange</a>
+      
+    </li>
+  
+  <li class=" " data-id="redis/Redis/SentinelClient/SentinelInfo" data-name="redis::sentinelclient::sentinelinfo">
+      <a href="../Redis/SentinelClient/SentinelInfo.html">SentinelInfo</a>
       
     </li>
   
@@ -883,7 +913,7 @@ redis.dump(<span class="s">&quot;users-set&quot;</span>).<span class="k">as</spa
   </h2>
   
     
-      <a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/bloom_filter.cr#L29" target="_blank">
+      <a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/bloom_filter.cr#L29" target="_blank">
         bloom_filter.cr
       </a>
     
@@ -1052,7 +1082,7 @@ redis.dump(<span class="s">&quot;users-set&quot;</span>).<span class="k">as</spa
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/bloom_filter.cr#L32" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/bloom_filter.cr#L32" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1090,7 +1120,7 @@ redis.dump(<span class="s">&quot;users-set&quot;</span>).<span class="k">as</spa
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/bloom_filter.cr#L99" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/bloom_filter.cr#L99" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1116,7 +1146,7 @@ redis.bf.card(key)           <span class="c"># =&gt; 1</span></code></pre>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/bloom_filter.cr#L151" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/bloom_filter.cr#L151" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1141,7 +1171,7 @@ redis.bf.exists(key, product.id) <span class="c"># =&gt; 1</span></code></pre>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/bloom_filter.cr#L123" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/bloom_filter.cr#L123" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1174,7 +1204,7 @@ redis.bf.info(key)
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/bloom_filter.cr#L171" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/bloom_filter.cr#L171" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1198,7 +1228,7 @@ redis.bf.info(key)
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/bloom_filter.cr#L64" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/bloom_filter.cr#L64" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1220,7 +1250,7 @@ redis.bf.info(key)
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/bloom_filter.cr#L108" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/bloom_filter.cr#L108" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1244,7 +1274,7 @@ redis.bf.mexists(key, <span class="s">%w[one two three]</span>) <span class="c">
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/bloom_filter.cr#L134" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/bloom_filter.cr#L134" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1268,7 +1298,7 @@ redis.bf.mexists(key, <span class="s">%w[one two three]</span>) <span class="c">
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/redis/blob/v0.16.0/src/bloom_filter.cr#L42" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/redis/blob/v0.17.0/src/bloom_filter.cr#L42" target="_blank">View source</a>]
         
       </div>
     </div>
