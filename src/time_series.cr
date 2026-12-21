@@ -303,6 +303,144 @@ module Redis
       @redis.run command
     end
 
+    def nrange(
+      keys : Enumerable(String),
+      time_range : ::Range(Time?, Time?),
+      *,
+      latest : Bool = false,
+      filter_by_value : ::Range(Float64, Float64)? = nil,
+      aggregation : Aggregation? = nil,
+      count : Int32? = nil,
+    )
+      # TS.NRANGE numkeys key [key ...] fromTimestamp toTimestamp
+      #   [LATEST]
+      #   [FILTER_BY_VALUE min max]
+      #   [COUNT count]
+      #   [
+      #     [ALIGN value]
+      #     AGGREGATION aggregator [aggregator ...] (one per key)
+      #     bucketDuration
+      #     [BUCKETTIMESTAMP bt]
+      #     [EMPTY]
+      #   ]
+      command_size = 2 + keys.size + # TS.NRANGE numkeys key [key ...]
+                     2 +             # from to
+                     1 +             # LATEST
+                     3 +             # FILTER_BY_VALUE min max
+                     2 +             # COUNT count
+                     7 + keys.size   # ALIGN value AGGREGATION agg [agg ...] bucketDuration BUCKETTIMESTAMP bt EMPTY
+      command = Array(String).new(initial_capacity: command_size)
+      command << "ts.nrange" << keys.size.to_s
+      command.concat keys
+      command << (time_range.begin.try(&.to_unix_ms.to_s) || "-")
+      command << (time_range.end.try(&.to_unix_ms.to_s) || "+")
+
+      command << "latest" if latest
+
+      if filter_by_value
+        command << "filter_by_value"
+        command << filter_by_value.begin.to_s
+        command << filter_by_value.end.to_s
+      end
+
+      if count
+        command << "count" << count.to_s
+      end
+
+      if aggregation
+        case alignment = aggregation.alignment
+        in Alignment
+          command << "align" << alignment.to_s.downcase
+        in Time
+          command << "align" << alignment.to_unix_ms.to_s
+        in Nil
+          # Do nothing
+        end
+
+        command << "aggregation"
+        # The server requires one aggregator for each key
+        keys.size.times { command << aggregation.aggregator.to_s }
+        command << aggregation.bucket_duration.total_milliseconds.to_i64.to_s
+        if bucket_ts = aggregation.buckettimestamp
+          command << "buckettimestamp" << bucket_ts.to_s
+        end
+        if aggregation.empty
+          command << "empty"
+        end
+      end
+
+      @redis.run command
+    end
+
+    def nrevrange(
+      keys : Enumerable(String),
+      time_range : ::Range(Time?, Time?),
+      *,
+      latest : Bool = false,
+      filter_by_value : ::Range(Float64, Float64)? = nil,
+      aggregation : Aggregation? = nil,
+      count : Int32? = nil,
+    )
+      # TS.NREVRANGE numkeys key [key ...] fromTimestamp toTimestamp
+      #   [LATEST]
+      #   [FILTER_BY_VALUE min max]
+      #   [COUNT count]
+      #   [
+      #     [ALIGN value]
+      #     AGGREGATION aggregator [aggregator ...] (one per key)
+      #     bucketDuration
+      #     [BUCKETTIMESTAMP bt]
+      #     [EMPTY]
+      #   ]
+      command_size = 2 + keys.size + # TS.NREVRANGE numkeys key [key ...]
+                     2 +             # from to
+                     1 +             # LATEST
+                     3 +             # FILTER_BY_VALUE min max
+                     2 +             # COUNT count
+                     7 + keys.size   # ALIGN value AGGREGATION agg [agg ...] bucketDuration BUCKETTIMESTAMP bt EMPTY
+      command = Array(String).new(initial_capacity: command_size)
+      command << "ts.nrevrange" << keys.size.to_s
+      command.concat keys
+      command << (time_range.begin.try(&.to_unix_ms.to_s) || "-")
+      command << (time_range.end.try(&.to_unix_ms.to_s) || "+")
+
+      command << "latest" if latest
+
+      if filter_by_value
+        command << "filter_by_value"
+        command << filter_by_value.begin.to_s
+        command << filter_by_value.end.to_s
+      end
+
+      if count
+        command << "count" << count.to_s
+      end
+
+      if aggregation
+        case alignment = aggregation.alignment
+        in Alignment
+          command << "align" << alignment.to_s.downcase
+        in Time
+          command << "align" << alignment.to_unix_ms.to_s
+        in Nil
+          # Do nothing
+        end
+
+        command << "aggregation"
+        # The server requires one aggregator for each key
+        keys.size.times { command << aggregation.aggregator.to_s }
+        command << aggregation.bucket_duration.total_milliseconds.to_i64.to_s
+        if bucket_ts = aggregation.buckettimestamp
+          command << "buckettimestamp" << bucket_ts.to_s
+        end
+        if aggregation.empty
+          command << "empty"
+        end
+      end
+
+      @redis.run command
+    end
+
     alias Labels = Hash(String, String)
     record Datapoint,
       timestamp : Time,
