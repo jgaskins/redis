@@ -358,7 +358,6 @@ module Redis
         end
 
         command << "aggregation"
-        # The server requires one aggregator for each key
         keys.size.times { command << aggregation.aggregator.to_s }
         command << aggregation.bucket_duration.total_milliseconds.to_i64.to_s
         if bucket_ts = aggregation.buckettimestamp
@@ -427,7 +426,6 @@ module Redis
         end
 
         command << "aggregation"
-        # The server requires one aggregator for each key
         keys.size.times { command << aggregation.aggregator.to_s }
         command << aggregation.bucket_duration.total_milliseconds.to_i64.to_s
         if bucket_ts = aggregation.buckettimestamp
