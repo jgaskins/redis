@@ -316,6 +316,21 @@ module Redis
       run command
     end
 
+    # Rename the key stored in `source` to `target`.
+    def rename(source : String, target : String)
+      run({"rename", source, target})
+    end
+
+    # Rename the key stored in `source` to `target` if and only if:
+    # - `source` exists
+    # - `target` does not exist
+    #
+    # Returns `1` if the rename was successful, `0` if `target` already exists.
+    # Raises an error if `source` does not exist.
+    def renamenx(source : String, target : String)
+      run({"renamenx", source, target})
+    end
+
     def scan(cursor : String = "0", match : String? = nil, count : String | Int | Nil = nil, type : String? = nil)
       # SCAN cursor [MATCH pattern] [COUNT count] [TYPE type]
       command = {"scan", cursor}

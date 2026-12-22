@@ -467,6 +467,44 @@ describe Redis::Client do
     end
   end
 
+  it "renames a key" do
+    source = random_key
+    target = random_key
+    value = Random::Secure.hex
+
+    begin
+      redis.set source, value
+
+      redis.rename(source, target)
+
+      redis.get(source).should be_nil
+      redis.get(target).should eq value
+    ensure
+      redis.unlink source, target
+    end
+  end
+
+  it "renames a key iff the new key doesn't exist" do
+    source = random_key
+    target = random_key
+    value = Random::Secure.hex
+
+    begin
+      redis.set source, value
+
+      redis.renamenx(source, target).should eq 1
+
+      redis.get(source).should be_nil
+      redis.get(target).should eq value
+
+      redis.set source, "new value"
+      redis.renamenx(source, target).should eq 0
+      redis.get(target).should eq value
+    ensure
+      redis.unlink source, target
+    end
+  end
+
   describe "lists" do
     test "can push and get a range" do
       redis.rpush key, "one"
