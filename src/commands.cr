@@ -398,7 +398,7 @@ module Redis
 
     # :ditto:
     def script_exists(shas : Enumerable(String))
-      command = Array(String).new(initial_capacity: 2 + keys.size)
+      command = Array(String).new(initial_capacity: 2 + shas.size)
       command << "script" << "exists"
       shas.each { |sha| command << sha }
 
