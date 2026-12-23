@@ -158,8 +158,8 @@ module Redis
         (withpayloads ? 1 : 0) +
         (filter ? 4 : 0) +
         (geofilter ? 6 : 0) +
-        (inkeys.try(&.size) || 0) + 1 +
-        (infields.try(&.size) || 0) + 1 +
+        (inkeys.try(&.size) || 0) + 2 +
+        (infields.try(&.size) || 0) + 2 +
         (return_value.try(&.size) || 0) + 1 +
         (summarize.try(&.fields).try(&.size) || 0) + 8 +
         (highlight.try(&.fields).try(&.size) || 0) + 6 +
@@ -193,11 +193,11 @@ module Redis
         command << "geofilter" << geofilter.field << geofilter.longitude.to_s << geofilter.latitude.to_s << geofilter.radius.to_s << geofilter.unit.to_s.downcase
       end
       if inkeys
-        command << "inkeys"
+        command << "inkeys" << inkeys.size.to_s
         command.concat inkeys
       end
       if infields
-        command << "infields"
+        command << "infields" << infields.size.to_s
         command.concat infields
       end
 

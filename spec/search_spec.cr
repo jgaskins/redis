@@ -293,6 +293,46 @@ module Redis
           matched_hash.should eq %w[name hash-params post_count 1024]
         end
 
+        it "can search in specific keys" do
+          included = "#{hash_prefix}:inkeys:included"
+          excluded = "#{hash_prefix}:inkeys:excluded"
+          text = Random::Secure.hex
+          redis.hset included, name: text, body: "found in name"
+          redis.hset excluded, body: text, name: "found in body"
+
+          result = redis.ft.search hash_index, text.inspect,
+            inkeys: [included]
+
+          result.size.should eq 3
+          count, matched_key, matched_hash = result
+          count.should eq 1
+          matched_key.should eq included
+          matched_hash.should eq [
+            "name", text,
+            "body", "found in name",
+          ]
+        end
+
+        it "can search in specific fields" do
+          included = "#{hash_prefix}:infields:included"
+          excluded = "#{hash_prefix}:infields:excluded"
+          text = Random::Secure.hex
+          redis.hset included, name: text, body: "found in name"
+          redis.hset excluded, body: text, name: "found in body"
+
+          result = redis.ft.search hash_index, text.inspect,
+            infields: %w[name]
+
+          result.size.should eq 3
+          count, matched_key, matched_hash = result
+          count.should eq 1
+          matched_key.should eq included
+          matched_hash.should eq [
+            "name", text,
+            "body", "found in name",
+          ]
+        end
+
         it "can aggregate" do
           longitude = -94.484831
           latitude = 39.050882
