@@ -45,11 +45,11 @@ module Redis
       capacity : String | Int64,
       *,
       nonscaling : Bool = false,
-      expansion : String | Int64 | Nil = nil,
+      expansion : String | Int | Nil = nil,
     )
       command = {"bf.reserve", key, error_rate.to_s, capacity.to_s}
       command += {"nonscaling"} if nonscaling
-      command += {"expansion", expansion} if expansion
+      command += {"expansion", expansion.to_s} if expansion
 
       run command
     end
@@ -68,7 +68,7 @@ module Redis
       capacity : String | Int64 | Nil = nil,
       error error_rate : String | Float64 | Nil = nil,
       nonscaling : Bool = false,
-      expansion : String | Int64 | Nil = nil,
+      expansion : String | Int | Nil = nil,
       nocreate : Bool = false,
     )
       options_size = {
@@ -83,7 +83,7 @@ module Redis
       command << "bf.insert" << key
       command << "capacity" << capacity.to_s if capacity
       command << "error" << error_rate.to_s if error_rate
-      command << "expansion" << expansion if expansion
+      command << "expansion" << expansion.to_s if expansion
       command << "nocreate" if nocreate
       command << "nonscaling" if nonscaling
       command << "items"

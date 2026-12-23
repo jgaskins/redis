@@ -18,6 +18,18 @@ if runner.has_module? "bf"
       Redis.to_hash(redis.bf.info(key).as(Array))["Capacity"].should eq 10
     end
 
+    test "reserves a bloom filter with expansion" do
+      [10, "10"].each do |expansion|
+        redis.del key
+        redis.bf.reserve key,
+          error_rate: 0.01,
+          capacity: 10,
+          expansion: expansion
+
+        Redis.to_hash(redis.bf.info(key).as(Array))["Expansion rate"].should eq 10
+      end
+    end
+
     test "inserts an item into a bloom filter, creating it if needed" do
       result = redis.bf.insert key,
         error: 0.01,
@@ -30,6 +42,18 @@ if runner.has_module? "bf"
         capacity: 10,
         items: ["foo"]
       result.should eq [0]
+    end
+
+    test "inserts into a bloom filter with expansion" do
+      [10, "10"].each do |expansion|
+        redis.del key
+        result = redis.bf.insert key,
+          error: 0.01,
+          capacity: 10,
+          items: ["foo"],
+          expansion: expansion
+        result.should eq [1]
+      end
     end
 
     test "checks whether an item exists in a bloom filter" do
