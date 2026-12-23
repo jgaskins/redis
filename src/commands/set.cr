@@ -25,6 +25,153 @@ module Redis::Commands::Set
     run command
   end
 
+  def saddex(
+    key : String,
+    *members : String,
+    mnx : Bool = false,
+    mxx : Bool = false,
+    ex : Time::Span | String | Int | Nil = nil,
+    px : Time::Span | String | Int | Nil = nil,
+    exat : Time | String | Int | Nil = nil,
+    pxat : Time | String | Int | Nil = nil,
+    keepttl : Bool = false,
+  )
+    command = {"saddex", key}
+    case ex
+    in Time::Span
+      command += {"px", ex.total_milliseconds.round.to_i64.to_s}
+    in String, Int
+      command += {"ex", ex.to_s}
+    in Nil
+      # Do nothing
+    end
+    case px
+    in Time::Span
+      command += {"px", px.total_milliseconds.round.to_i64.to_s}
+    in String, Int
+      command += {"px", px.to_s}
+    in Nil
+      # Do nothing
+    end
+    case exat
+    in Time
+      command += {"pxat", exat.to_unix_ms.round.to_i64.to_s}
+    in String, Int
+      command += {"exat", exat.to_s}
+    in Nil
+      # Do nothing
+    end
+    case pxat
+    in Time
+      command += {"pxat", pxat.to_unix_ms.round.to_i64.to_s}
+    in String, Int
+      command += {"pxat", pxat.to_s}
+    in Nil
+      # Do nothing
+    end
+    command += {"keepttl"} if keepttl
+    command += {"members", members.size.to_s} + members
+
+    run command
+  end
+
+  def saddex(
+    key : String,
+    *,
+    mnx : Bool = false,
+    mxx : Bool = false,
+    ex : Time::Span | String | Int | Nil = nil,
+    px : Time::Span | String | Int | Nil = nil,
+    exat : Time | String | Int | Nil = nil,
+    pxat : Time | String | Int | Nil = nil,
+    keepttl : Bool = false,
+    members : Enumerable(String),
+  )
+    command = Array(String).new(initial_capacity: 8 + members.size)
+    command << "saddex" << key
+    command << "mnx" if mnx
+    command << "mxx" if mxx
+    case ex
+    in Time::Span
+      command << "px" << ex.total_milliseconds.round.to_i64.to_s
+    in String, Int
+      command << "ex" << ex.to_s
+    in Nil
+      # Do nothing
+    end
+    case px
+    in Time::Span
+      command << "px" << px.total_milliseconds.round.to_i64.to_s
+    in String, Int
+      command << "px" << px.to_s
+    in Nil
+      # Do nothing
+    end
+    case exat
+    in Time
+      command << "pxat" << exat.to_unix_ms.round.to_i64.to_s
+    in String, Int
+      command << "exat" << exat.to_s
+    in Nil
+      # Do nothing
+    end
+    case pxat
+    in Time
+      command << "pxat" << pxat.to_unix_ms.round.to_i64.to_s
+    in String, Int
+      command << "pxat" << pxat.to_s
+    in Nil
+      # Do nothing
+    end
+    command << "keepttl" if keepttl
+    command << "members" << members.size.to_s
+    command.concat members
+
+    run command
+  end
+
+  def sexpire(
+    key : String,
+    ttl : Time::Span | String | Int,
+    *,
+    nx = false,
+    xx = false,
+    gt = false,
+    lt = false,
+    members : Enumerable(String),
+  )
+    command = Array(String).new(6 + members.size)
+    command << "sexpire" << key
+    case ttl
+    in Time::Span
+      command << ttl.total_seconds.round.to_i64.to_s
+    in String
+      command << ttl
+    in Int
+      command << ttl.to_s
+    end
+    command << "nx" if nx
+    command << "xx" if xx
+    command << "gt" if gt
+    command << "lt" if lt
+    command << "members" << members.size.to_s
+    command.concat members
+
+    run command
+  end
+
+  def sttl(key : String, *members : String)
+    run({"sttl", key, "members", members.size.to_s} + members)
+  end
+
+  def sttl(key : String, members : Enumerable(String))
+    command = Array(String).new(4 + members.size)
+    command << "sttl" << key << "members" << members.size.to_s
+    command.concat members
+
+    run command
+  end
+
   # Return `1` if `value` is a member of the set stored at `key`, or `0` if it
   # is not or `key` does not exist.
   #

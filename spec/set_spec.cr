@@ -25,6 +25,114 @@ describe Redis::Commands::Set do
     redis.srem(key, "c", "nope").should eq 1
   end
 
+  if test.server_version >= Version["8.12.0"]
+    describe "#saddex" do
+      test "adds a member with an expiration" do
+        redis.saddex(key, "a", ex: 1.hour).should eq 1
+        sleep 1.millisecond
+        redis.saddex(key, "a", ex: 1.hour).should eq 1
+        sleep 1.millisecond
+        redis.saddex(key, "a", keepttl: true).should eq 0
+        redis.sttl(key, "a").should eq [3600]
+      end
+
+      test "adds members with a timestamp expiration" do
+        redis.saddex(key, "a", exat: 1.hour.from_now).should eq 1
+        sleep 1.millisecond
+        redis.saddex(key, "a", exat: 1.hour.from_now).should eq 1
+        sleep 1.millisecond
+        redis.saddex(key, "a", keepttl: true).should eq 0
+        redis.sttl(key, "a").should eq [3600]
+      end
+
+      # I don't know why an expiration isn't required by the Redis server tbh
+      # because that just makes this feel more like `sadd`, but it's suported
+      # so we'll add it.
+      test "does not require changing the expiration" do
+        redis.saddex(key, "a").should eq 1
+        redis.saddex(key, "a").should eq 0
+        redis.sttl(key, "a").should eq [-1]
+      end
+
+      test "adds multiple members with an expiration" do
+        redis.saddex(key, ex: 1.hour, members: %w[a b c]).should eq 1
+      end
+
+      test "adds multiple members iff none of them already exist in the set" do
+        redis.saddex(key, mnx: true, members: %w[a]).should eq 1
+        redis.saddex(key, mnx: true, members: %w[a b c]).should eq 0
+        redis.saddex(key, mnx: true, members: %w[b c]).should eq 1
+      end
+
+      test "adds multiple members iff all of them already exist in the set" do
+        redis.saddex key, "a", ex: 1.hour
+        # We've gotta keep trying to change the expiration because `SADDEX`
+        # returns 1 only when the contents of the set change. If we end up
+        # trying to set the TTL on each set member to what it already is, it
+        # doesn't update anything and just returns 0.
+        #
+        # I'm writing this comment because I've lost so much time trying to
+        # figure out why tf these tests were so damn flaky. Turns out it was
+        # caused by sometimes sending multiple `saddex` commands with the same
+        # TTLs on the same members within the same millisecond, so sometimes
+        # nothing was being updated.
+        redis.saddex(key, ex: 2.hours, mxx: true, members: %w[a]).should eq 1
+        redis.saddex(key, ex: 3.hours, mxx: true, members: %w[a b c]).should eq 0
+        redis.saddex(key, ex: 4.hours, mxx: true, members: %w[b c]).should eq 0
+        redis.saddex(key, ex: 5.hours, members: %w[b c]).should eq 1
+        redis.saddex(key, ex: 6.hours, mxx: true, members: %w[a b c]).should eq 1
+      end
+    end
+
+    describe "#sexpire" do
+      test "expires set members" do
+        redis.sadd key, %w[a b c]
+
+        redis.sexpire(key, 123, members: %w[a b]).should eq [1, 1]
+
+        redis.sttl(key, %w[a b c]).should eq [123, 123, -1]
+      end
+
+      test "can expire set members only if they don't yet have expirations" do
+        redis.sadd key, %w[a b c]
+        redis.sexpire key, 1.hour, members: %w[a b]
+
+        redis.sexpire(key, 1.hour, nx: true, members: %w[a b c]).should eq [0, 0, 1]
+
+        redis.sttl(key, %w[a b c]).should eq [3600, 3600, 3600]
+      end
+
+      test "can expire set members only if they already have expirations" do
+        redis.sadd key, %w[a b c]
+        redis.sexpire key, 1.hour, members: %w[a b]
+
+        redis.sexpire(key, 1.hour, xx: true, members: %w[a b c]).should eq [1, 1, 0]
+
+        redis.sttl(key, %w[a b c]).should eq [3600, 3600, -1]
+      end
+
+      test "can expire set members only if the expiration is being extended" do
+        redis.sadd key, %w[a b c]
+        redis.sexpire key, 1.hour, members: %w[a]
+        redis.sexpire key, 3.hours, members: %w[b]
+
+        redis.sexpire(key, 2.hours, gt: true, members: %w[a b c]).should eq [1, 0, 0]
+
+        redis.sttl(key, %w[a b c]).should eq [7200, 3600 * 3, -1]
+      end
+
+      test "can expire set members only if the expiration is being reduced" do
+        redis.sadd key, %w[a b c]
+        redis.sexpire key, 1.hour, members: %w[a]
+        redis.sexpire key, 3.hours, members: %w[b]
+
+        redis.sexpire(key, 2.hours, lt: true, members: %w[a b c]).should eq [0, 1, 1]
+
+        redis.sttl(key, %w[a b c]).should eq [3600, 7200, 7200]
+      end
+    end
+  end
+
   test "can check whether a set has a value" do
     redis.sismember(key, "a").should eq 0
     redis.sadd key, "a"
