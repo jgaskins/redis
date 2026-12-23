@@ -214,6 +214,14 @@ module Redis::Commands::Set
     run command
   end
 
+  def spersist(key : String, members : Enumerable(String))
+    command = Array(String).new(4 + members.size)
+    command << "spersist" << key << "members" << members.size.to_s
+    command.concat members
+
+    run command
+  end
+
   # Return `1` if `value` is a member of the set stored at `key`, or `0` if it
   # is not or `key` does not exist.
   #

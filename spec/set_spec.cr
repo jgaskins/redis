@@ -199,6 +199,22 @@ describe Redis::Commands::Set do
         ]
       end
     end
+
+    describe "#spersist" do
+      test "removes the expiration for all members of a set" do
+        redis.saddex key, ex: 1.hour, members: %w[a b c]
+        redis.sadd key, "d" # no expiration
+
+        redis.spersist(key, %w[a b d e]).should eq [1, 1, -1, -2]
+
+        redis.sttl(key, %w[a b c d]).should eq [
+          -1,             # "a" is persisted
+          -1,             # "b" is persisted
+          close_to(3600), # "c" is not persisted
+          -1,             # "d" never had an expiration
+        ]
+      end
+    end
   end
 
   test "can check whether a set has a value" do
