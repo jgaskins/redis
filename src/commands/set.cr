@@ -160,6 +160,36 @@ module Redis::Commands::Set
     run command
   end
 
+  def spexpire(
+    key : String,
+    ttl : Time::Span | String | Int,
+    *,
+    nx = false,
+    xx = false,
+    gt = false,
+    lt = false,
+    members : Enumerable(String),
+  )
+    command = Array(String).new(6 + members.size)
+    command << "spexpire" << key
+    case ttl
+    in Time::Span
+      command << ttl.total_milliseconds.round.to_i64.to_s
+    in String
+      command << ttl
+    in Int
+      command << ttl.to_s
+    end
+    command << "nx" if nx
+    command << "xx" if xx
+    command << "gt" if gt
+    command << "lt" if lt
+    command << "members" << members.size.to_s
+    command.concat members
+
+    run command
+  end
+
   def sttl(key : String, *members : String)
     run({"sttl", key, "members", members.size.to_s} + members)
   end
@@ -167,6 +197,18 @@ module Redis::Commands::Set
   def sttl(key : String, members : Enumerable(String))
     command = Array(String).new(4 + members.size)
     command << "sttl" << key << "members" << members.size.to_s
+    command.concat members
+
+    run command
+  end
+
+  def spttl(key : String, *members : String)
+    run({"spttl", key, "members", members.size.to_s} + members)
+  end
+
+  def spttl(key : String, members : Enumerable(String))
+    command = Array(String).new(4 + members.size)
+    command << "spttl" << key << "members" << members.size.to_s
     command.concat members
 
     run command

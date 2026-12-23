@@ -131,6 +131,74 @@ describe Redis::Commands::Set do
         redis.sttl(key, %w[a b c]).should eq [3600, 7200, 7200]
       end
     end
+
+    describe "#spexpire" do
+      test "expires set members" do
+        redis.sadd key, %w[a b c]
+
+        redis.spexpire(key, 123, members: %w[a b]).should eq [1, 1]
+
+        redis.spttl(key, %w[a b c]).as(Array).should eq [
+          close_to(123),
+          close_to(123),
+          -1,
+        ]
+      end
+
+      test "can expire set members only if they don't yet have expirations" do
+        redis.sadd key, %w[a b c]
+        redis.spexpire key, 1.hour, members: %w[a b]
+
+        redis.spexpire(key, 1.hour, nx: true, members: %w[a b c]).should eq [0, 0, 1]
+
+        redis.spttl(key, %w[a b c]).should eq [
+          close_to(3600_000),
+          close_to(3600_000),
+          close_to(3600_000),
+        ]
+      end
+
+      test "can expire set members only if they already have expirations" do
+        redis.sadd key, %w[a b c]
+        redis.spexpire key, 1.hour, members: %w[a b]
+
+        redis.spexpire(key, 1.hour, xx: true, members: %w[a b c]).should eq [1, 1, 0]
+
+        redis.spttl(key, %w[a b c]).should eq [
+          close_to(3600_000),
+          close_to(3600_000),
+          -1,
+        ]
+      end
+
+      test "can expire set members only if the expiration is being extended" do
+        redis.sadd key, %w[a b c]
+        redis.spexpire key, 1.hour, members: %w[a]
+        redis.spexpire key, 3.hours, members: %w[b]
+
+        redis.spexpire(key, 2.hours, gt: true, members: %w[a b c]).should eq [1, 0, 0]
+
+        redis.spttl(key, %w[a b c]).as(Array).should eq [
+          close_to(7200_000),
+          close_to(3600_000 * 3),
+          -1,
+        ]
+      end
+
+      test "can expire set members only if the expiration is being reduced" do
+        redis.sadd key, %w[a b c]
+        redis.spexpire key, 1.hour, members: %w[a]
+        redis.spexpire key, 3.hours, members: %w[b]
+
+        redis.spexpire(key, 2.hours, lt: true, members: %w[a b c]).should eq [0, 1, 1]
+
+        redis.spttl(key, %w[a b c]).should eq [
+          close_to(3600_000),
+          close_to(7200_000),
+          close_to(7200_000),
+        ]
+      end
+    end
   end
 
   test "can check whether a set has a value" do
@@ -286,5 +354,26 @@ describe Redis::Commands::Set do
     end
 
     values.should be_empty
+  end
+end
+
+private def close_to(number : Int64)
+  NumberCloseTo.new(number)
+end
+
+private struct NumberCloseTo(T)
+  getter target : T
+
+  def initialize(@target, @accepted_delta = 10)
+  end
+
+  def ==(other : Int)
+    (other - target).abs < @accepted_delta
+  end
+end
+
+struct Int
+  def ==(other : NumberCloseTo)
+    other == self
   end
 end
