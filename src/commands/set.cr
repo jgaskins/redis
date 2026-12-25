@@ -39,38 +39,46 @@ module Redis::Commands::Set
     command = {"saddex", key}
     case ex
     in Time::Span
-      command += {"px", ex.total_milliseconds.round.to_i64.to_s}
-    in String, Int
-      command += {"ex", ex.to_s}
+      command += {"px", ex.total_milliseconds.round.to_i64}
+    in String
+      command += {"ex", ex}
+    in Int
+      command += {"ex", ex.to_i64}
     in Nil
       # Do nothing
     end
     case px
     in Time::Span
-      command += {"px", px.total_milliseconds.round.to_i64.to_s}
-    in String, Int
-      command += {"px", px.to_s}
+      command += {"px", px.total_milliseconds.round.to_i64}
+    in String
+      command += {"px", px}
+    in Int
+      command += {"px", px.to_i64}
     in Nil
       # Do nothing
     end
     case exat
     in Time
-      command += {"pxat", exat.to_unix_ms.round.to_i64.to_s}
-    in String, Int
-      command += {"exat", exat.to_s}
+      command += {"pxat", exat.to_unix_ms.round.to_i64}
+    in String
+      command += {"exat", exat}
+    in Int
+      command += {"exat", exat.to_i64}
     in Nil
       # Do nothing
     end
     case pxat
     in Time
-      command += {"pxat", pxat.to_unix_ms.round.to_i64.to_s}
-    in String, Int
-      command += {"pxat", pxat.to_s}
+      command += {"pxat", pxat.to_unix_ms.round.to_i64}
+    in String
+      command += {"pxat", pxat}
+    in Int
+      command += {"pxat", pxat.to_i64}
     in Nil
       # Do nothing
     end
     command += {"keepttl"} if keepttl
-    command += {"members", members.size.to_s} + members
+    command += {"members", members.size} + members
 
     run command
   end
@@ -87,44 +95,52 @@ module Redis::Commands::Set
     keepttl : Bool = false,
     members : Enumerable(String),
   )
-    command = Array(String).new(initial_capacity: 8 + members.size)
+    command = Array(String | Int64).new(initial_capacity: 8 + members.size)
     command << "saddex" << key
     command << "mnx" if mnx
     command << "mxx" if mxx
     case ex
     in Time::Span
-      command << "px" << ex.total_milliseconds.round.to_i64.to_s
-    in String, Int
-      command << "ex" << ex.to_s
+      command << "px" << ex.total_milliseconds.round.to_i64
+    in String
+      command << "ex" << ex
+    in Int
+      command << "ex" << ex.to_i64
     in Nil
       # Do nothing
     end
     case px
     in Time::Span
-      command << "px" << px.total_milliseconds.round.to_i64.to_s
-    in String, Int
-      command << "px" << px.to_s
+      command << "px" << px.total_milliseconds.round.to_i64
+    in String
+      command << "px" << px
+    in Int
+      command << "px" << px.to_i64
     in Nil
       # Do nothing
     end
     case exat
     in Time
-      command << "pxat" << exat.to_unix_ms.round.to_i64.to_s
-    in String, Int
-      command << "exat" << exat.to_s
+      command << "pxat" << exat.to_unix_ms.round.to_i64
+    in String
+      command << "exat" << exat
+    in Int
+      command << "exat" << exat.to_i64
     in Nil
       # Do nothing
     end
     case pxat
     in Time
-      command << "pxat" << pxat.to_unix_ms.round.to_i64.to_s
-    in String, Int
-      command << "pxat" << pxat.to_s
+      command << "pxat" << pxat.to_unix_ms.round.to_i64
+    in String
+      command << "pxat" << pxat
+    in Int
+      command << "pxat" << pxat.to_i64
     in Nil
       # Do nothing
     end
     command << "keepttl" if keepttl
-    command << "members" << members.size.to_s
+    command << "members" << members.size
     command.concat members
 
     run command
@@ -133,28 +149,28 @@ module Redis::Commands::Set
   def sexpire(
     key : String,
     ttl : Time::Span | String | Int,
+    members : Enumerable(String),
     *,
     nx = false,
     xx = false,
     gt = false,
     lt = false,
-    members : Enumerable(String),
   )
-    command = Array(String).new(6 + members.size)
+    command = Array(String | Int64).new(6 + members.size)
     command << "sexpire" << key
     case ttl
     in Time::Span
-      command << ttl.total_seconds.round.to_i64.to_s
+      command << ttl.total_seconds.round.to_i64
     in String
       command << ttl
     in Int
-      command << ttl.to_s
+      command << ttl.to_i64
     end
     command << "nx" if nx
     command << "xx" if xx
     command << "gt" if gt
     command << "lt" if lt
-    command << "members" << members.size.to_s
+    command << "members" << members.size
     command.concat members
 
     run command
@@ -163,60 +179,60 @@ module Redis::Commands::Set
   def spexpire(
     key : String,
     ttl : Time::Span | String | Int,
+    members : Enumerable(String),
     *,
     nx = false,
     xx = false,
     gt = false,
     lt = false,
-    members : Enumerable(String),
   )
-    command = Array(String).new(6 + members.size)
+    command = Array(String | Int64).new(6 + members.size)
     command << "spexpire" << key
     case ttl
     in Time::Span
-      command << ttl.total_milliseconds.round.to_i64.to_s
+      command << ttl.total_milliseconds.round.to_i64
     in String
       command << ttl
     in Int
-      command << ttl.to_s
+      command << ttl
     end
     command << "nx" if nx
     command << "xx" if xx
     command << "gt" if gt
     command << "lt" if lt
-    command << "members" << members.size.to_s
+    command << "members" << members.size.to_i64
     command.concat members
 
     run command
   end
 
   def sttl(key : String, *members : String)
-    run({"sttl", key, "members", members.size.to_s} + members)
+    run({"sttl", key, "members", members.size} + members)
   end
 
   def sttl(key : String, members : Enumerable(String))
-    command = Array(String).new(4 + members.size)
-    command << "sttl" << key << "members" << members.size.to_s
+    command = Array(String | Int64).new(4 + members.size)
+    command << "sttl" << key << "members" << members.size.to_i64
     command.concat members
 
     run command
   end
 
   def spttl(key : String, *members : String)
-    run({"spttl", key, "members", members.size.to_s} + members)
+    run({"spttl", key, "members", members.size.to_i64} + members)
   end
 
   def spttl(key : String, members : Enumerable(String))
-    command = Array(String).new(4 + members.size)
-    command << "spttl" << key << "members" << members.size.to_s
+    command = Array(String | Int64).new(4 + members.size)
+    command << "spttl" << key << "members" << members.size.to_i64
     command.concat members
 
     run command
   end
 
   def spersist(key : String, members : Enumerable(String))
-    command = Array(String).new(4 + members.size)
-    command << "spersist" << key << "members" << members.size.to_s
+    command = Array(String | Int64).new(4 + members.size)
+    command << "spersist" << key << "members" << members.size.to_i64
     command.concat members
 
     run command
