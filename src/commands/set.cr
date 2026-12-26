@@ -25,6 +25,45 @@ module Redis::Commands::Set
     run command
   end
 
+  # Add one or more `members` to the set stored at `key` and optionally sets an
+  # expiration timestamp or TTL, returning `1` if any set members were added or
+  # updated, `0` if none were (for example, if `mnx` or `mxx` is set or if the
+  # TTLs are the same). Redis does not count members that were neither added nor
+  # updated.
+  #
+  # Conditional
+  # - `mnx: true` adds or updates the set only if none of them exist in the set
+  # - `mxx: true` adds or updates the set only if all of them already exist in
+  #   the set
+  # - `mnx` and `mxx` are mutually exclusive. Setting both results in an error.
+  #
+  # Expiration/TTL
+  # - `ex` sets the TTL in seconds (milliseconds if a `Time::Span` is provided)
+  #   of each new or updated member provided
+  # - `px` sets the TTL in milliseconds of each new or updated member provided
+  # - `exat`, if provided, is the Unix timestamp with 1-second precision
+  #   (millisecond precision if a `Time` is provided) for the expiration of each
+  #   set member provided. `exat: 1.minute.from_now` is equivalent to
+  #   `ex: 1.minute`.
+  # - `pxat`, if provided, is the Unix timestamp with millisecond precision for
+  #   the expiration of each set member provided. `pxat: 1.minute.from_now` is
+  #   equivalent to `pxat: 1.minute`.
+  # - `keepttl: true` avoids changing or removing the existing TTL on each set
+  #   member provided
+  # - All of these expiration/TTL-related arguments are mutually exclusive.
+  #   Setting more than one results in an error from the Redis server.
+  #
+  # ```
+  # # See who all is currently set as online, using TTLs as keepalives for those
+  # # users. As long as the user interacts with the app once per 5 minutes, they
+  # # will be shown as online.
+  #
+  # key = "users-online"
+  # expiration = 5.minutes.from_now
+  #
+  # redis.saddex key, user_id, exat: expiration # => 1
+  # redis.saddex key, user_id, exat: expiration # => 0
+  # ```
   def saddex(
     key : String,
     *members : String,
@@ -83,6 +122,45 @@ module Redis::Commands::Set
     run command
   end
 
+  # Add one or more `members` to the set stored at `key` and optionally sets an
+  # expiration timestamp or TTL, returning `1` if any set members were added or
+  # updated, `0` if none were (for example, if `mnx` or `mxx` is set or if the
+  # TTLs are the same). Redis does not count members that were neither added nor
+  # updated.
+  #
+  # Conditional
+  # - `mnx: true` adds or updates the set only if none of them exist in the set
+  # - `mxx: true` adds or updates the set only if all of them already exist in
+  #   the set
+  # - `mnx` and `mxx` are mutually exclusive. Setting both results in an error.
+  #
+  # Expiration/TTL
+  # - `ex` sets the TTL in seconds (milliseconds if a `Time::Span` is provided)
+  #   of each new or updated member provided
+  # - `px` sets the TTL in milliseconds of each new or updated member provided
+  # - `exat`, if provided, is the Unix timestamp with 1-second precision
+  #   (millisecond precision if a `Time` is provided) for the expiration of each
+  #   set member provided. `exat: 1.minute.from_now` is equivalent to
+  #   `ex: 1.minute`.
+  # - `pxat`, if provided, is the Unix timestamp with millisecond precision for
+  #   the expiration of each set member provided. `pxat: 1.minute.from_now` is
+  #   equivalent to `pxat: 1.minute`.
+  # - `keepttl: true` avoids changing or removing the existing TTL on each set
+  #   member provided
+  # - All of these expiration/TTL-related arguments are mutually exclusive.
+  #   Setting more than one results in an error from the Redis server.
+  #
+  # ```
+  # # See who all is currently set as online, using TTLs as keepalives for those
+  # # users. As long as the user interacts with the app once per 5 minutes, they
+  # # will be shown as online.
+  #
+  # key = "users-online"
+  # expiration = 5.minutes.from_now
+  #
+  # redis.saddex key, user_id, exat: expiration # => 1
+  # redis.saddex key, user_id, exat: expiration # => 0
+  # ```
   def saddex(
     key : String,
     *,
@@ -146,6 +224,28 @@ module Redis::Commands::Set
     run command
   end
 
+  # Set the TTL in seconds on one or more `members` of the set stored at `key`,
+  # optionally adding a condition on setting each one.
+  #
+  # - `nx: true` sets the TTL only if the member doesn't have one
+  # - `xx: true` sets the TTL only if the member *does* have one
+  # - `gt: true` sets the TTL only if it's greater than the current one (if it
+  #   doesn't have one, it's treated as an infinite TTL and doesn't set it)
+  # - `lt: true` sets the TTL only if it's less than the current one (if it
+  #   doesn't have one, it's treated as an infinite TTL and always sets it)
+  #
+  # Returns an array containing a `Commands#expire` result for each member:
+  #
+  # - `-2` if the key does not contain that member
+  # - `0` if the `nx`, `xx`, `gt`, or `lt` condition prevented setting the TTL
+  # - `1` if the TTL was set or updated
+  # - `2` if the member was removed as a result of setting this TTL to 0
+  #
+  # ```
+  # redis.sexpire "users-online", 5.minutes,
+  #   members: user_ids,
+  #   gt: true
+  # ```
   def sexpire(
     key : String,
     ttl : Time::Span | String | Int,
@@ -176,6 +276,28 @@ module Redis::Commands::Set
     run command
   end
 
+  # Set the TTL in milliseconds on one or more `members` of the set stored at
+  # `key`, optionally adding a condition on setting each one.
+  #
+  # - `nx: true` sets the TTL only if the member doesn't have one
+  # - `xx: true` sets the TTL only if the member *does* have one
+  # - `gt: true` sets the TTL only if it's greater than the current one (if it
+  #   doesn't have one, it's treated as an infinite TTL and doesn't set it)
+  # - `lt: true` sets the TTL only if it's less than the current one (if it
+  #   doesn't have one, it's treated as an infinite TTL and always sets it)
+  #
+  # Returns an array containing a `Commands#expire` result for each member:
+  #
+  # - `-2` if the key does not contain that member
+  # - `0` if the `nx`, `xx`, `gt`, or `lt` condition prevented setting the TTL
+  # - `1` if the TTL was set or updated
+  # - `2` if the member was removed as a result of setting this TTL to 0
+  #
+  # ```
+  # redis.spexpire "users-online", 5.minutes,
+  #   members: user_ids,
+  #   gt: true
+  # ```
   def spexpire(
     key : String,
     ttl : Time::Span | String | Int,
@@ -206,10 +328,12 @@ module Redis::Commands::Set
     run command
   end
 
+  # Return the TTLs in seconds of all the given `members`
   def sttl(key : String, *members : String)
     run({"sttl", key, "members", members.size} + members)
   end
 
+  # Return the TTLs in seconds of all the given `members`
   def sttl(key : String, members : Enumerable(String))
     command = Array(String | Int64).new(4 + members.size)
     command << "sttl" << key << "members" << members.size.to_i64
@@ -218,10 +342,12 @@ module Redis::Commands::Set
     run command
   end
 
+  # Return the TTLs in milliseconds of all the given `members`
   def spttl(key : String, *members : String)
     run({"spttl", key, "members", members.size.to_i64} + members)
   end
 
+  # Return the TTLs in milliseconds of all the given `members`
   def spttl(key : String, members : Enumerable(String))
     command = Array(String | Int64).new(4 + members.size)
     command << "spttl" << key << "members" << members.size.to_i64
@@ -230,6 +356,7 @@ module Redis::Commands::Set
     run command
   end
 
+  # Remove the TTLs of all the given `members` of the set stored in `key`
   def spersist(key : String, members : Enumerable(String))
     command = Array(String | Int64).new(4 + members.size)
     command << "spersist" << key << "members" << members.size.to_i64
