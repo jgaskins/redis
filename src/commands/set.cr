@@ -407,6 +407,30 @@ module Redis::Commands::Set
     run({"sismember", key, value})
   end
 
+  # Return an array of `sismember` results, one for each of `members`.
+  #
+  # ```
+  # redis.sadd "colors", %w[red blue]
+  # redis.smismember("colors", "red", "green") # => [1, 0]
+  # ```
+  def smismember(key, *members : String)
+    run({"smismember", key} + members)
+  end
+
+  # Return an array of `sismember` results, one for each of `members`.
+  #
+  # ```
+  # redis.sadd "colors", %w[red blue]
+  # redis.smismember("colors", "red", "green") # => [1, 0]
+  # ```
+  def smismember(key, members : Enumerable(String))
+    command = Array(String).new(2 + members.size)
+    command << "smismember" << key
+    command.concat members
+
+    run command
+  end
+
   # Return all of the members of the set stored at `key` as an `Array`, in no
   # particular order. If `key` does not exist, the `Array` is empty.
   #
