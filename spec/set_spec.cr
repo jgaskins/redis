@@ -223,12 +223,14 @@ describe Redis::Commands::Set do
     redis.sismember(key, "a").should eq 1
   end
 
-  test "can check whether a set has multiple values" do
-    redis.smismember(key, "a", "b", "c").should eq [0, 0, 0]
-    redis.smismember(key, %w[a b c]).should eq [0, 0, 0]
-    redis.sadd key, %w[a b]
-    redis.smismember(key, "a", "b", "c").should eq [1, 1, 0]
-    redis.smismember(key, %w[a b c]).should eq [1, 1, 0]
+  if test.server_version >= Version["6.2.0"]
+    test "can check whether a set has multiple values" do
+      redis.smismember(key, "a", "b", "c").should eq [0, 0, 0]
+      redis.smismember(key, %w[a b c]).should eq [0, 0, 0]
+      redis.sadd key, %w[a b]
+      redis.smismember(key, "a", "b", "c").should eq [1, 1, 0]
+      redis.smismember(key, %w[a b c]).should eq [1, 1, 0]
+    end
   end
 
   describe "#spop" do
