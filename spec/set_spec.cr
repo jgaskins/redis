@@ -298,6 +298,24 @@ describe Redis::Commands::Set do
     end
   end
 
+  if test.server_version >= Version["8.10.0"]
+    it "can return the cardinality of the difference of multiple sets" do
+      main = random_key
+      first = random_key
+      second = random_key
+
+      begin
+        redis.sadd main, %w[a b c d e]
+        redis.sadd first, %w[a]
+        redis.sadd second, %w[e]
+        redis.sdiffcard(main, [first, second]).should eq 3
+        redis.sdiffcard(main, [first, second], limit: 2).should eq 2
+      ensure
+        redis.unlink first, second, main
+      end
+    end
+  end
+
   test "can find the intersection of multiple sets" do
     first = key
     second = random_key

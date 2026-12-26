@@ -513,6 +513,25 @@ module Redis::Commands::Set
     run command
   end
 
+  # Return the number of members of the set stored in `key` that are not in the
+  # sets stored in the keys referenced in `others`, optionally stopping counting
+  # at `limit`.
+  #
+  # ```
+  # redis.sadd "members", %w[a b c d e]
+  # redis.sadd "banned-members", %w[a b]
+  # redis.sadd "blocked-members" %w[c]
+  # redis.sdiffcard("members", %w[banned-members blocked-members]) # => 2
+  # ```
+  def sdiffcard(key : String, others : Enumerable(String), *, limit : Int? = nil)
+    command = Array(String | Int64).new(4 + others.size)
+    command << "sdiffcard" << others.size + 1 << key
+    command.concat others
+    command << "limit" << limit.to_i64 if limit
+
+    run command
+  end
+
   # Return the members that are in all of the sets stored at `first` and
   # `others`, as an `Array` in no particular order.
   #
