@@ -665,6 +665,24 @@ module Redis::Commands::Set
     run command
   end
 
+  # Return the number of unique members that exist in _any_ of the sets stored
+  # in `keys`, optionally approximating or limiting the count.
+  #
+  # ```
+  # redis.sadd "songs:aerosmith", ["Come Together", "Love in an Elevator"]
+  # redis.sadd "songs:beatles", ["Come Together", "Lucy in the Sky with Diamonds"]
+  # redis.sunioncard(%w[songs:aerosmith songs:beatles]) # => 3
+  # ```
+  def sunioncard(keys : Enumerable(String), *, approx : Bool = false, limit : Int? = nil)
+    command = Array(String | Int64).new(5 + keys.size)
+    command << "sunioncard" << keys.size
+    command.concat keys
+    command << "approx" if approx
+    command << "limit" << limit.to_i64 if limit
+
+    run command
+  end
+
   # Return the number of members in the set stored at `key`, or `0` if `key` does
   # not exist.
   #

@@ -411,6 +411,25 @@ describe Redis::Commands::Set do
     end
   end
 
+  if test.server_version >= Version["8.10.0"]
+    it "can return the cardinality of the union of multiple sets" do
+      first = random_key
+      second = random_key
+      third = random_key
+
+      begin
+        redis.sadd first, %w[a b c]
+        redis.sadd second, %w[b c d]
+        redis.sadd third, %w[c d e]
+
+        redis.sunioncard([first, second, third]).should eq 5
+        redis.sunioncard([first, second, third], limit: 4).should eq 4
+      ensure
+        redis.unlink first, second, third
+      end
+    end
+  end
+
   test "can determine the number of members of a set" do
     redis.sadd key, "a"
     redis.scard(key).should eq 1
