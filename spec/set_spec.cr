@@ -242,6 +242,26 @@ describe Redis::Commands::Set do
     end
   end
 
+  describe "#srandmember" do
+    test "returns a random member of the set" do
+      redis.srandmember(key).should be_nil
+
+      redis.sadd key, "a"
+
+      redis.srandmember(key).should eq "a"
+    end
+
+    test "returns many random members of the set" do
+      redis.sadd key, %w[a b c]
+
+      results = redis.srandmember(key, 3).not_nil!
+
+      results.should contain "a"
+      results.should contain "b"
+      results.should contain "c"
+    end
+  end
+
   test "can find the difference in multiple sets" do
     first = key
     second = random_key

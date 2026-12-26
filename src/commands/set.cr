@@ -380,6 +380,21 @@ module Redis::Commands::Set
     run command
   end
 
+  # Returns a random member of the set, or many members in an array if `count`
+  # is provided.
+  #
+  # ```
+  # redis.sadd key, %w[a b c]
+  # result = redis.srandmember(key)    # => "b"
+  # result = redis.srandmember(key, 3) # => ["c", "a", "b"]
+  # ```
+  def srandmember(key : String, count : Int? = nil)
+    command = {"srandmember", key}
+    command += {count} if count
+
+    run command
+  end
+
   # Return `1` if `value` is a member of the set stored at `key`, or `0` if it
   # is not or `key` does not exist.
   #
