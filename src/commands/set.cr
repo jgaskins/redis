@@ -365,6 +365,21 @@ module Redis::Commands::Set
     run command
   end
 
+  # Removes and returns a member of the set, or many members in an array if
+  # `count` is provided.
+  #
+  # ```
+  # redis.sadd key, %w[a b c]
+  # result = redis.spop(key)    # => "b"
+  # result = redis.spop(key, 2) # => ["c", "a"]
+  # ```
+  def spop(key : String, count : Int? = nil)
+    command = {"spop", key}
+    command += {count} if count
+
+    run command
+  end
+
   # Return `1` if `value` is a member of the set stored at `key`, or `0` if it
   # is not or `key` does not exist.
   #

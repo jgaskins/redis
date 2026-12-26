@@ -223,6 +223,25 @@ describe Redis::Commands::Set do
     redis.sismember(key, "a").should eq 1
   end
 
+  describe "#spop" do
+    test "pops a member of the set" do
+      redis.spop(key).should be_nil
+      redis.sadd key, "a"
+      redis.spop(key).should eq "a"
+      redis.scard(key).should eq 0
+    end
+
+    test "pops many members out of the set" do
+      redis.sadd key, %w[a b c]
+
+      members = redis.spop(key, 3).not_nil!
+
+      members.should contain "a"
+      members.should contain "b"
+      members.should contain "c"
+    end
+  end
+
   test "can find the difference in multiple sets" do
     first = key
     second = random_key
