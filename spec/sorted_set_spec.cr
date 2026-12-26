@@ -578,14 +578,18 @@ describe Redis::Commands::SortedSet do
         second = random_key
         third = random_key
 
-        redis.zadd first, %w[1 one 2 two 3 three 4 four]
-        redis.zadd second, %w[1 one 2 two 3 three 4 four 5 five]
-        redis.zadd third, %w[1 one 2 two 3 three 6 six]
+        begin
+          redis.zadd first, %w[1 one 2 two 3 three 4 four]
+          redis.zadd second, %w[1 one 2 two 3 three 4 four 5 five]
+          redis.zadd third, %w[1 one 2 two 3 three 6 six]
 
-        redis.zintercard(first, second).should eq 4
-        redis.zintercard(first, second, third).should eq 3
-        redis.zintercard([first, second]).should eq 4
-        redis.zintercard([first, second, third]).should eq 3
+          redis.zintercard(first, second).should eq 4
+          redis.zintercard(first, second, third).should eq 3
+          redis.zintercard([first, second]).should eq 4
+          redis.zintercard([first, second, third]).should eq 3
+        ensure
+          redis.unlink first, second, third
+        end
       end
 
       it "limits the cardinality of the intersection" do
@@ -593,12 +597,16 @@ describe Redis::Commands::SortedSet do
         second = random_key
         third = random_key
 
-        redis.zadd first, %w[1 one 2 two 3 three 4 four]
-        redis.zadd second, %w[1 one 2 two 3 three 4 four 5 five]
-        redis.zadd third, %w[1 one 2 two 3 three 6 six]
+        begin
+          redis.zadd first, %w[1 one 2 two 3 three 4 four]
+          redis.zadd second, %w[1 one 2 two 3 three 4 four 5 five]
+          redis.zadd third, %w[1 one 2 two 3 three 6 six]
 
-        redis.zintercard([first, second], limit: 3).should eq 3
-        redis.zintercard([first, second, third], limit: 2).should eq 2
+          redis.zintercard([first, second], limit: 3).should eq 3
+          redis.zintercard([first, second, third], limit: 2).should eq 2
+        ensure
+          redis.unlink first, second, third
+        end
       end
     end
   end
