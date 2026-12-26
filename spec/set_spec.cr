@@ -331,6 +331,22 @@ describe Redis::Commands::Set do
     end
   end
 
+  it "gets the cardinality of the intersection of multiple sets" do
+    first = random_key
+    second = random_key
+    third = random_key
+
+    begin
+      redis.sadd first, %w[a b c d]
+      redis.sadd second, %w[b c d e]
+      redis.sadd third, %w[c d e f]
+
+      redis.sintercard([first, second, third]).should eq 2 # %w[c d]
+    ensure
+      redis.del first, second, third
+    end
+  end
+
   test "can get the union of multiple sets" do
     first = key
     second = random_key

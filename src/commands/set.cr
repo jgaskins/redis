@@ -571,6 +571,23 @@ module Redis::Commands::Set
     run command
   end
 
+  # Return the number of values that are in all sets stored in `keys`,
+  # optionally stopping counting at `limit`.
+  #
+  # ```
+  # redis.sadd "one", %w[a b c]
+  # redis.sadd "two", %w[b c d]
+  # redis.sintercard(%w[one two]) # => 2
+  # ```
+  def sintercard(keys : Enumerable(String), *, limit : Int? = nil)
+    command = Array(String | Int64).new(initial_capacity: 3 + keys.size)
+    command << "sintercard" << keys.size.to_i64
+    command.concat keys
+    command << "limit" << limit.to_i64 if limit
+
+    run command
+  end
+
   # Return the members that are in any of the sets stored at `keys` as an
   # `Array`, in no particular order.
   #
